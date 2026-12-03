@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURÉVA — Time. Defined by You.</title>
+<meta name="description" content="AURÉVA is a fictional premium watch e-tailer built for an academic E-Business demonstration. Design a personalised timepiece. No real transactions or personal data.">
+<meta name="theme-color" content="#0B0D0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0D0C'/%3E%3Cpath d='M8 25 16 6l8 19M11.5 19.5h9' stroke='%23C9AA71' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--obs:#0B0D0C;--forest:#10251F;--gold:#C9AA71;--ivory:#F5F1E8;--char:#232725;--gold-d:#6b5226;--mut:#c8c2b2;--mut-l:#454947;--line:rgba(201,170,113,.3);--serif:"Cormorant Garamond","Playfair Display","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--obs);color:var(--ivory);font:16px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0}
+h2{font-size:clamp(2rem,5vw,3.4rem)}h3{font-size:1.5rem}
+p{margin:0 0 1em}
+a{color:inherit}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.light :focus-visible{outline-color:var(--gold-d)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--gold);color:#000;padding:10px 16px;z-index:100;font-weight:600}
+.skip:focus{top:8px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.sec{padding:clamp(60px,9vw,120px) 0;position:relative}
+.light{background:var(--ivory);color:#1b1d1c}
+.forest{background:var(--forest)}
+.char{background:var(--char)}
+.eyebrow{font:600 .72rem/1.4 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.light .eyebrow{color:var(--gold-d)}
+.lede{font-size:1.1rem;color:var(--mut);max-width:62ch}
+.light .lede,.light .muted{color:var(--mut-l)}
+.muted{color:var(--mut)}.small{font-size:.88rem}
+.sec-head{max-width:760px;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head h2{margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.6rem;border:1px solid var(--gold);background:transparent;color:var(--ivory);font:600 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s;border-radius:1px}
+.btn:hover{background:rgba(201,170,113,.14)}
+.btn-gold{background:var(--gold);color:#0B0D0C}.btn-gold:hover{background:var(--ivory);border-color:var(--ivory)}
+.light .btn{color:#1b1d1c;border-color:#1b1d1c}.light .btn:hover{background:rgba(0,0,0,.06)}
+.light .btn-dark,.btn-dark{background:#0B0D0C;color:var(--ivory);border-color:#0B0D0C}.light .btn-dark:hover{background:var(--forest)}
+.btn-sm{min-height:44px;padding:0 1rem;font-size:.68rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;padding:10px 4px;min-height:44px;color:var(--gold);cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-size:.88rem}
+.light .link{color:var(--gold-d)}
+.ico{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid var(--line);background:rgba(11,13,12,.7);color:var(--ivory);cursor:pointer;border-radius:50%;transition:.2s}
+.ico:hover{border-color:var(--gold);color:var(--gold)}
+.heart path{fill:none;stroke:currentColor;stroke-width:1.6}
+.heart[aria-pressed=true]{color:var(--gold)}.heart[aria-pressed=true] path{fill:currentColor}
+.tag{display:inline-block;font:600 .64rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 8px;border:1px solid currentColor;border-radius:1px}
+.tag.prop{color:#e2b66a}.tag.live{color:#7fd1a8}.tag.sim{color:#9cc0e8}
+.light .tag.prop{color:#7a5410}.light .tag.live{color:#17623f}.light .tag.sim{color:#1f4f86}
+/* announcement + header */
+.announce{background:var(--gold);color:#0B0D0C;text-align:center;font-size:.8rem;font-weight:600;padding:8px 16px;letter-spacing:.03em}
+header.top{position:sticky;top:0;z-index:40;background:var(--obs);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.logo svg{height:30px;width:auto}
+nav.main ul{list-style:none;margin:0;padding:0;display:none}
+nav.main.open ul{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:var(--obs);border-bottom:1px solid var(--line);padding:8px 16px 16px}
+nav.main a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid rgba(255,255,255,.06)}
+nav.main a:hover,nav.main a[aria-current=true]{color:var(--gold)}
+.top-tools{display:flex;align-items:center;gap:8px}
+.bagbtn{position:relative}
+.badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#000;font:700 .7rem/20px var(--sans);text-align:center;padding:0 5px}
+.badge.pulse{animation:pulse .5s}
+@keyframes pulse{50%{transform:scale(1.35)}}
+.burger{display:inline-grid}
+@media(min-width:1100px){.burger{display:none}nav.main ul{display:flex;gap:28px}nav.main a{border:0;min-height:44px;font-size:.72rem;letter-spacing:.16em}}
+/* hero */
+.hero{background:radial-gradient(ellipse at 72% 42%,#17382d 0,var(--obs) 64%);overflow:hidden;padding:clamp(36px,6vw,90px) 0 clamp(56px,8vw,110px)}
+.hero-grid{display:grid;gap:24px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.hero h1{font-size:clamp(2.7rem,7.2vw,5.4rem);margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;margin:0;color:var(--mut);font-size:.85rem}
+.facts li:before{content:"";display:inline-block;width:6px;height:6px;background:var(--gold);margin-right:10px;transform:rotate(45deg)}
+.hero-stage{position:relative;display:grid;place-items:center;height:min(78vw,560px)}
+.hero-stage:before{content:"";position:absolute;width:86%;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;box-shadow:0 0 120px rgba(201,170,113,.14) inset}
+.hero-stage:after{content:"";position:absolute;width:62%;aspect-ratio:1;border:1px solid rgba(201,170,113,.14);border-radius:50%}
+.hero-stage svg{height:100%;width:auto;position:relative;z-index:1;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.cap{position:absolute;bottom:0;right:0;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);z-index:2}
+/* value */
+.grid3{display:grid;gap:1px;background:rgba(0,0,0,.14);border:1px solid rgba(0,0,0,.14)}
+@media(min-width:640px){.grid3{grid-template-columns:repeat(2,1fr)}}@media(min-width:980px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.vp{background:var(--ivory);padding:28px 24px}
+.vp h3{margin:14px 0 8px}
+.vp p{color:var(--mut-l);font-size:.95rem;margin:0}
+.vp .num{font:italic 1.6rem var(--serif);color:var(--gold-d)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:22px;font-size:.85rem;color:var(--mut-l)}
+/* campaign */
+.camp{background:linear-gradient(180deg,var(--forest),#0b1a15)}
+.camp-grid{display:grid;gap:32px;align-items:center}
+@media(min-width:900px){.camp-grid{grid-template-columns:1fr 1fr}}
+.camp h2{font-size:clamp(2.2rem,6vw,4.4rem)}
+.camp h2 em{color:var(--gold)}
+.banner{border:1px solid var(--gold);padding:16px 18px;margin-bottom:24px;background:rgba(201,170,113,.08)}
+.banner b{color:var(--gold)}
+.sig-stage{height:min(80vw,460px);display:grid;place-items:center;background:radial-gradient(circle,rgba(201,170,113,.16),transparent 65%)}
+.sig-stage svg{height:100%;width:auto}
+.urlbox{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.urlbox input{flex:1 1 260px;min-height:48px;background:#000;border:1px solid var(--line);padding:0 12px;font-size:.85rem;color:var(--ivory);min-width:0}
+/* catalogue */
+.tools{display:grid;gap:14px;margin-bottom:28px}
+@media(min-width:800px){.tools{grid-template-columns:1fr auto;align-items:center}}
+.field{min-height:48px;background:#fff;border:1px solid #bdb6a4;padding:0 14px;color:#111;width:100%;border-radius:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{min-height:44px;padding:0 18px;border:1px solid #1b1d1c;background:transparent;cursor:pointer;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;transition:.2s}
+.chip[aria-pressed=true]{background:#0B0D0C;color:var(--ivory)}
+.grid{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1240px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid #d8d1bf;display:flex;flex-direction:column;animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card-vis{position:relative;background:radial-gradient(circle at 50% 45%,#1d4a3b,#0B0D0C 75%)}
+.card-vis .heart{position:absolute;top:10px;right:10px;z-index:2}
+.vis-btn{display:block;width:100%;background:none;border:0;padding:8px;cursor:pointer;transition:transform .4s}
+.vis-btn:hover{transform:scale(1.03)}
+.card-body{padding:18px 18px 12px;display:flex;flex-direction:column;flex:1;color:#1b1d1c}
+.card-body h3{font-size:1.4rem;margin-bottom:2px}
+.price{font:500 1.5rem var(--serif);margin:8px 0 2px}
+.specs{font-size:.82rem;color:var(--mut-l);margin:0 0 14px}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.card-links{display:flex;justify-content:space-between;margin-top:6px}
+.empty{padding:48px 20px;text-align:center;border:1px dashed #9b937e;grid-column:1/-1}
+/* compare */
+.cmp-wrap{overflow-x:auto;border:1px solid rgba(255,255,255,.12)}
+table.cmp{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+.cmp th,.cmp td{padding:12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
+.cmp thead th{vertical-align:bottom;min-width:150px}
+.cmp tbody th{color:var(--gold);font:600 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase;width:150px}
+.cmp .thumb{width:90px;margin:0 0 6px}
+.cmp-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.cmp-bar select{min-height:48px;background:#000;border:1px solid var(--line);padding:0 12px;color:var(--ivory)}
+/* studio */
+.studio{display:grid;gap:28px;align-items:start}
+@media(min-width:980px){.studio{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
+.preview{position:sticky;top:64px;z-index:6;background:var(--forest);border:1px solid var(--line);padding:8px}
+@media(min-width:980px){.preview{top:92px;padding:20px}}
+.stage{height:min(36vh,330px);display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(201,170,113,.18),transparent 65%)}
+@media(min-width:980px){.stage{height:min(62vh,600px)}}
+.stage svg{height:100%;width:auto;max-width:100%}
+.stage svg.swap{animation:swap .45s}
+@keyframes swap{from{opacity:.35;transform:scale(.985)}}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px}
+.pbar strong{font:500 1.6rem var(--serif);color:var(--gold)}
+.insets{display:none;gap:16px;margin-top:18px;grid-template-columns:1fr 1fr}
+@media(min-width:980px){.insets{display:grid}}
+.inset{border:1px solid var(--line);padding:10px;text-align:center;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.inset svg{margin:0 auto 6px;height:120px;width:auto}
+fieldset.optgrp{border:0;border-top:1px solid var(--line);margin:0;padding:20px 0 14px;min-width:0}
+fieldset.optgrp legend{font:600 .72rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:0 0 12px;float:left;width:100%}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));clear:both}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.optface{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border:1px solid rgba(255,255,255,.16);transition:.25s;background:rgba(0,0,0,.25)}
+.opt input:checked+.optface{border-color:var(--gold);background:rgba(201,170,113,.14);box-shadow:0 0 0 1px var(--gold) inset}
+.opt input:focus-visible+.optface{outline:2px solid var(--ivory);outline-offset:2px}
+.optface:hover{border-color:var(--gold)}
+.optname{display:block;font-size:.88rem;line-height:1.25}
+.optprice{display:block;font-size:.72rem;color:var(--mut)}
+.optface>span{min-width:0}
+.sw{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:block}
+.start{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.start select{min-height:48px;background:#000;border:1px solid var(--line);padding:0 12px;flex:1 1 220px}
+.summary{margin-top:20px;border:1px solid var(--gold);padding:20px;background:rgba(0,0,0,.25)}
+.summary h3{margin-bottom:12px}
+.summary dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.9rem}
+.summary dt{color:var(--mut)}.summary dd{margin:0;text-align:right}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.sum-total strong{font:500 2rem var(--serif);color:var(--gold)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+/* story */
+.story-grid{display:grid;gap:40px}
+@media(min-width:900px){.story-grid{grid-template-columns:5fr 7fr;gap:72px}}
+.quote{font:italic clamp(1.7rem,4vw,2.6rem)/1.25 var(--serif);color:var(--gold-d);border-left:2px solid var(--gold-d);padding-left:22px;margin:0 0 28px}
+.story p{font-size:1.06rem;color:var(--mut-l)}
+.story p:first-of-type:first-letter{font:500 4.2rem/.8 var(--serif);float:left;padding:6px 10px 0 0;color:var(--gold-d)}
+.pillars{display:grid;gap:18px;margin-top:30px}
+@media(min-width:640px){.pillars{grid-template-columns:repeat(3,1fr)}}
+.pillars div{border-top:1px solid var(--gold-d);padding-top:12px}.pillars h4{font-size:1.3rem}.pillars p{font-size:.9rem!important}
+/* tabs */
+.tablist{display:flex;gap:6px;overflow-x:auto;margin-bottom:0;border-bottom:1px solid currentColor;padding-bottom:0;scrollbar-width:thin}
+.tablist [role=tab]{flex:none;min-height:48px;padding:0 18px;border:0;background:transparent;cursor:pointer;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;opacity:.7;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tablist [role=tab][aria-selected=true]{opacity:1;border-bottom-color:var(--gold)}
+.light .tablist [role=tab][aria-selected=true]{border-bottom-color:var(--gold-d)}
+.tabpanel{padding:28px 0 4px}
+.tabpanel h3{margin-bottom:12px}
+.cols2{display:grid;gap:20px}@media(min-width:760px){.cols2{grid-template-columns:1fr 1fr;gap:36px}}
+.tabpanel ul{padding-left:1.1em;margin:0 0 1em}.tabpanel li{margin-bottom:.4em}
+.mini{border-collapse:collapse;width:100%;font-size:.92rem;margin:10px 0}
+.mini th,.mini td{border:1px solid rgba(128,128,128,.4);padding:10px;text-align:left;vertical-align:top}
+.tool{border:1px solid currentColor;padding:20px;margin-top:18px}
+.tool input[type=range]{width:100%;min-height:44px;accent-color:#8a6a2c}
+.callout{padding:14px 16px;border-left:3px solid var(--gold);background:rgba(201,170,113,.1);margin:16px 0;font-size:.92rem}
+.light .callout{border-left-color:var(--gold-d);background:rgba(107,82,38,.08)}
+/* tracking */
+.track-form{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.track-form input{flex:1 1 240px;min-height:48px;background:#000;border:1px solid var(--line);padding:0 14px;color:var(--ivory);text-transform:uppercase;min-width:0}
+.trk{border:1px solid var(--line);padding:clamp(18px,3vw,32px);margin-top:22px;background:rgba(0,0,0,.2)}
+.trk-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:24px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{position:relative;padding:0 0 26px 48px}
+.steps li:before{content:"";position:absolute;left:15px;top:30px;bottom:-2px;width:2px;background:rgba(255,255,255,.18)}
+.steps li:last-child:before{display:none}
+.steps li.done:before{background:var(--gold)}
+.dot{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;font:700 .8rem var(--sans);background:var(--obs)}
+.steps li.done .dot{background:var(--gold);border-color:var(--gold);color:#000}
+.steps li.cur .dot{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 4px rgba(201,170,113,.25)}
+.steps li.late .dot{border-color:#e2b66a;color:#e2b66a;box-shadow:0 0 0 4px rgba(226,182,106,.28)}
+.steps h4{font:600 1rem var(--sans);margin-bottom:2px}.steps p{margin:0;font-size:.88rem;color:var(--mut)}
+@media(min-width:860px){.steps{grid-template-columns:repeat(5,1fr)}.steps li{padding:46px 14px 0 0}.steps li:before{left:36px;right:-4px;top:15px;bottom:auto;width:auto;height:2px}}
+.delay{border:1px solid #e2b66a;background:rgba(226,182,106,.08);padding:18px;margin-top:20px}
+.delay h4{font:600 1rem var(--sans);color:#e2b66a;margin-bottom:6px}
+/* care */
+.care-grid{display:grid;gap:40px}@media(min-width:960px){.care-grid{grid-template-columns:1fr 1fr;gap:56px}}
+details.faq{border-bottom:1px solid rgba(0,0,0,.18)}
+details.faq summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 1.15rem var(--serif);list-style:none;padding:8px 0}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary:after{content:"+";font:300 1.6rem var(--sans);color:var(--gold-d)}
+details.faq[open] summary:after{content:"–"}
+details.faq p{color:var(--mut-l);font-size:.95rem}
+.chat{border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.chat-log{height:300px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;font-size:.92rem;border-radius:2px}
+.msg.u{align-self:flex-end;background:var(--gold);color:#000}
+.msg.a{align-self:flex-start;background:var(--char)}
+.chat-qs{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-qs button{min-height:44px;border:1px solid var(--line);background:transparent;padding:0 12px;cursor:pointer;font-size:.8rem}
+.chat-qs button:hover{border-color:var(--gold);color:var(--gold)}
+.rec h4{font:600 .72rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:18px 0 6px}
+.rec ol{padding-left:1.2em;margin:0}
+.quote-box{border-left:3px solid var(--gold);padding:12px 16px;background:rgba(201,170,113,.08);font-style:italic;color:var(--mut)}
+/* plan */
+.kpi{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+.kpi th,.kpi td{padding:12px;border-bottom:1px solid rgba(0,0,0,.15);text-align:left;vertical-align:top}
+.kpi thead th{font:600 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d)}
+.tscroll{overflow-x:auto}
+.journey{display:grid;gap:14px;margin:26px 0;list-style:none;padding:0}
+@media(min-width:900px){.journey{grid-template-columns:repeat(5,1fr)}}
+.journey li{border:1px solid rgba(0,0,0,.2);padding:16px;background:#fff}
+.journey b{font:600 .7rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);display:block;margin-bottom:6px}
+.journey span{font-size:.88rem;color:var(--mut-l)}
+.smart{display:grid;gap:12px}@media(min-width:760px){.smart{grid-template-columns:repeat(2,1fr)}}
+.smart div{border-top:2px solid var(--gold-d);padding-top:8px}.smart h4{font:600 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d)}.smart p{margin:4px 0 0;font-size:.94rem;color:var(--mut-l)}
+/* footer */
+footer{background:#060707;padding:64px 0 32px;border-top:1px solid var(--line);font-size:.9rem;color:var(--mut)}
+.f-grid{display:grid;gap:32px}@media(min-width:800px){.f-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+footer h4{font:600 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+footer ul{list-style:none;padding:0;margin:0}footer li a{display:inline-block;padding:6px 0;text-decoration:none}footer li a:hover{color:var(--gold)}
+.disc{border:1px solid var(--line);padding:16px;margin-top:36px;font-size:.84rem}
+.copy{margin-top:24px;font-size:.8rem}
+/* dialogs, toasts */
+dialog{border:1px solid var(--line);background:var(--obs);color:var(--ivory);padding:0;width:min(940px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+dialog.drawer{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(460px,100vw);border-width:0 0 0 1px}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);gap:10px}
+.dlg-head h2{font-size:1.7rem}
+.dlg-body{padding:18px;overflow-y:auto;flex:1;overscroll-behavior:contain}
+.detail{display:grid;gap:22px}@media(min-width:760px){.detail{grid-template-columns:1fr 1fr}}
+.detail .vis{background:radial-gradient(circle,#1d4a3b,#0B0D0C 75%);padding:10px}
+table.spec{width:100%;border-collapse:collapse;font-size:.9rem;margin:14px 0}
+.spec th,.spec td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);text-align:left}.spec th{color:var(--gold);width:42%;font-weight:600;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+.bag-item{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.bag-item .th{background:#0d1f19}
+.bag-item h3{font-size:1.2rem}
+.bag-item .cfg{font-size:.76rem;color:var(--mut);margin:2px 0 8px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line)}
+.qty button{width:44px;height:44px;background:none;border:0;cursor:pointer;font-size:1.1rem}
+.qty span{min-width:30px;text-align:center}
+.row{display:flex;justify-content:space-between;gap:12px;margin:6px 0}
+.row.total{font:500 1.5rem var(--serif);color:var(--gold);border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.promo{display:flex;gap:8px;margin:14px 0 6px}
+.promo input{flex:1;min-width:0;min-height:48px;background:#000;border:1px solid var(--line);padding:0 12px;text-transform:uppercase;color:var(--ivory)}
+.pay{display:grid;gap:10px;margin:12px 0}
+.pay label{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid rgba(255,255,255,.16);cursor:pointer;min-height:56px}
+.pay input{margin-top:5px;width:20px;height:20px;accent-color:#C9AA71;flex:none}
+.pay label:has(input:checked){border-color:var(--gold);background:rgba(201,170,113,.1)}
+.pay input:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+.demo-cust{border:1px dashed var(--gold);padding:14px;font-size:.9rem;margin:12px 0}
+.conf{text-align:center;padding:18px 6px}
+.conf .ref{font:500 2.2rem var(--serif);color:var(--gold);margin:8px 0}
+#toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(440px,calc(100vw - 24px));pointer-events:none}
+.toast{pointer-events:auto;background:var(--ivory);color:#0B0D0C;padding:12px 16px;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;gap:14px;align-items:center;animation:rise .35s both;border-left:4px solid var(--gold)}
+.toast button{background:none;border:0;font-weight:700;text-decoration:underline;cursor:pointer;color:#0B0D0C;min-height:36px}
+#toTop{position:fixed;right:16px;bottom:16px;z-index:30;opacity:0;pointer-events:none;transition:opacity .3s;background:var(--gold);color:#000;border-color:var(--gold)}
+#toTop.show{opacity:1;pointer-events:auto}
+.noscript{padding:24px;text-align:center;background:#fff;color:#000}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<noscript><div class="noscript">AURÉVA is an interactive demonstration and needs JavaScript enabled.</div></noscript>
+<div class="announce" role="note">Academic demonstration &mdash; AURÉVA is a fictional business. No real transactions, payments or personal data.</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#home" aria-label="AURÉVA — home">
+      <svg viewBox="0 0 200 40" role="img" aria-label="AURÉVA wordmark with monogram">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="#C9AA71" stroke-width="1.4"/>
+        <path d="M12.5 29 20 9l7.5 20" fill="none" stroke="#F5F1E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 22.5l5.2-3.2" stroke="#C9AA71" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="20" cy="22.5" r="1.5" fill="#C9AA71"/>
+        <text x="46" y="27" font-family="Cormorant Garamond,Playfair Display,Georgia,serif" font-size="23" letter-spacing="5.5" fill="#F5F1E8">AURÉVA</text>
+      </svg>
+    </a>
+    <nav class="main" id="mainNav" aria-label="Primary">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#studio">Design Your Watch</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#tracking">Order Tracking</a></li>
+        <li><a href="#care">Customer Care</a></li>
+      </ul>
+    </nav>
+    <div class="top-tools">
+      <button class="ico bagbtn" id="bagBtn" aria-label="Open shopping bag, 0 items">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="bagCount">0</span>
+      </button>
+      <button class="ico burger" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="home" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Concept timepieces · Designed for Bangladesh</p>
+      <h1 id="h1">Time is personal. <em>Make it yours.</em></h1>
+      <p class="lede">AURÉVA is a direct-to-consumer watch house built on one idea: accessible luxury should be configurable, transparent and within reach. Choose the dial, case, strap and size, then watch the price follow every decision &mdash; no traditional luxury mark-up.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#studio">Design Your Watch</a>
+        <a class="btn" href="#collections">Explore Collection</a>
+      </div>
+      <ul class="facts">
+        <li>Prices in BDT (৳)</li><li>Made-to-order concept</li><li>From ৳3,490</li>
+      </ul>
+    </div>
+    <div class="hero-stage" id="heroWatch" aria-live="off"><span class="cap">Original concept render</span></div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="sec light" id="value" aria-labelledby="valH">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Why AURÉVA</p>
+      <h2 id="valH">Accessible luxury, honestly priced.</h2>
+      <p class="lede">Six promises shape the proposition. Each is labelled so you can tell what this demo actually does from what a real launch would commit to.</p>
+    </div>
+    <div class="grid3">
+      <article class="vp"><span class="num">01</span><h3>Personalised craftsmanship</h3><p>Compose your own dial, case, strap and size in the Studio, with every choice rendered live.</p><p style="margin-top:14px"><span class="tag live">Working in demo</span></p></article>
+      <article class="vp"><span class="num">02</span><h3>Transparent pricing</h3><p>A visible price breakdown for every option. You see what each upgrade adds before it reaches the bag.</p><p style="margin-top:14px"><span class="tag live">Working in demo</span></p></article>
+      <article class="vp"><span class="num">03</span><h3>12-month warranty</h3><p>A proposed twelve-month warranty on manufacturing defects, handled through a simple claim process.</p><p style="margin-top:14px"><span class="tag prop">Proposed policy</span></p></article>
+      <article class="vp"><span class="num">04</span><h3>Nationwide delivery</h3><p>Proposed delivery across Bangladesh through courier partners, with order tracking at each stage.</p><p style="margin-top:14px"><span class="tag prop">Proposed service</span></p></article>
+      <article class="vp"><span class="num">05</span><h3>Accessible luxury</h3><p>Premium design language and considered finishes at concept prices from ৳3,490 to ৳7,490.</p><p style="margin-top:14px"><span class="tag sim">Concept pricing</span></p></article>
+      <article class="vp"><span class="num">06</span><h3>Thoughtful gift packaging</h3><p>Choose a premium gift box in the Studio. Selecting it is simulated here; fulfilment would be proposed.</p><p style="margin-top:14px"><span class="tag sim">Selectable (simulated)</span></p></article>
+    </div>
+    <div class="legend"><span><span class="tag live">Working in demo</span> works in this website</span><span><span class="tag prop">Proposed</span> would be a commitment at launch; not operational</span><span><span class="tag sim">Simulated</span> illustrative only</span></div>
+  </div>
+</section>
+
+<!-- CAMPAIGN -->
+<section class="sec camp" id="signature" aria-labelledby="campH">
+  <div class="wrap">
+    <div id="campBanner" class="banner" role="status" hidden></div>
+    <div class="camp-grid">
+      <div>
+        <p class="eyebrow">Launch campaign · Signature collection</p>
+        <h2 id="campH">Make Every Second <em>Yours.</em></h2>
+        <p class="lede" style="margin-top:18px">The Signature is the quiet reference of the range: an obsidian dial, classic indices and black leather, designed to be the starting point for your own. Begin as it is, or make it entirely yours.</p>
+        <div class="cta-row">
+          <button class="btn btn-gold" id="sigCustom">Customize the Signature</button>
+          <button class="btn" id="sigAdd">Add Signature to bag</button>
+        </div>
+        <p class="small muted">Try demonstration code <strong>AUREVA10</strong> in your bag for a simulated 10% saving.</p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:28px 0">
+        <h3>Campaign tracking (local only)</h3>
+        <p class="small muted">This page recognises UTM parameters in JavaScript and shows a tailored message. Nothing is sent to any analytics service.</p>
+        <div class="urlbox"><label class="sr" for="utmUrl">Campaign URL</label><input id="utmUrl" readonly><button class="btn btn-sm" id="copyUtm">Copy link</button></div>
+        <button class="link" id="simVisit">Simulate an Instagram visit with this link</button>
+      </div>
+      <div class="sig-stage" id="sigWatch"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOGUE -->
+<section class="sec light" id="collections" aria-labelledby="colH">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Collections</p>
+      <h2 id="colH">Eight concept timepieces.</h2>
+      <p class="lede">All models, descriptions and specifications are fictional concept products created for this academic demonstration.</p>
+    </div>
+    <div class="tools">
+      <div><label class="sr" for="q">Search watches</label><input class="field" id="q" type="search" placeholder="Search by name, collection, strap or movement"></div>
+      <div><label class="sr" for="sort">Sort watches</label><select class="field" id="sort"><option value="featured">Sort: Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A to Z</option></select></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by collection"></div>
+    <p class="small muted" id="count" role="status" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="sec forest" id="compare" aria-labelledby="cmpH">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Compare</p>
+      <h2 id="cmpH">Side by side.</h2>
+      <p class="lede">Compare up to three watches. Use the Compare button on any card, or add from the list below.</p>
+    </div>
+    <div class="cmp-bar">
+      <label for="cmpAdd" class="sr">Add a watch to compare</label>
+      <select id="cmpAdd"></select>
+      <button class="btn btn-sm" id="cmpClear">Clear comparison</button>
+      <span class="small muted" id="cmpHint" role="status" aria-live="polite"></span>
+    </div>
+    <div id="cmpOut"></div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<section class="sec char" id="studio" aria-labelledby="stH">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The Studio · Flagship feature</p>
+      <h2 id="stH">Design your watch.</h2>
+      <p class="lede">Every choice updates the watch instantly. The price follows with a full breakdown. Everything here is a simulation: nothing is manufactured or sold.</p>
+    </div>
+    <div class="studio">
+      <div class="preview">
+        <div class="stage" id="stage" role="img" aria-label="Live preview of your custom watch"></div>
+        <div class="pbar"><div><span class="small muted">Your configuration</span><br><strong id="pbarTotal">৳0</strong></div><button class="btn btn-gold btn-sm" id="pbarAdd">Add to bag</button></div>
+        <div class="insets" id="insets"></div>
+      </div>
+      <div>
+        <div class="start"><label for="startFrom" class="small muted">Start from</label><select id="startFrom"></select></div>
+        <form id="studioControls" onsubmit="return false" aria-label="Watch configuration"></form>
+        <div class="summary" aria-live="polite">
+          <h3>Your configuration</h3>
+          <dl id="sumList"></dl>
+          <div id="sumLines" style="margin-top:14px;font-size:.84rem;color:var(--mut)"></div>
+          <div class="sum-total"><span>Total (BDT)</span><strong id="sumTotal">৳0</strong></div>
+          <p class="small muted" style="margin:10px 0 0" id="eta"></p>
+          <div class="btn-row">
+            <button class="btn btn-gold" id="stAdd">Add to bag</button>
+            <button class="btn" id="stSave">Save configuration</button>
+            <button class="btn" id="stLoad">Load saved</button>
+            <button class="btn" id="stReset">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="sec light story" id="story" aria-labelledby="storyH">
+  <div class="wrap story-grid">
+    <div>
+      <p class="eyebrow">Our story</p>
+      <h2 id="storyH" style="margin-bottom:26px">Time belongs to the person wearing it.</h2>
+      <blockquote class="quote">A watch is the one object that sits against your pulse and still tells you who you are becoming.</blockquote>
+    </div>
+    <div>
+      <p>Every culture measures time, yet no two people spend it alike. A student counting down to a first exam, an entrepreneur guarding a morning, a gift-giver marking a milestone: each lives in the same twenty-four hours and still owns them differently. AURÉVA begins from that difference.</p>
+      <p>Luxury watchmaking has long asked buyers to choose from what exists and pay for the story attached. We imagine the reverse: a modest set of beautiful foundations, then the choice returned to you. Dial colour, case metal, strap, proportion. Each decision is visible, priced plainly and yours to make.</p>
+      <p>Modern elegance, to us, is restraint. Clean dials, honest finishes, generous space around the numerals. Craftsmanship is the care taken to get proportions right so the watch disappears into the wearer, rather than announcing itself.</p>
+      <p><em>AURÉVA is a fictional concept created for an academic E-Business assignment. This narrative describes an intended brand philosophy, not an existing company, factory, history or customer base.</em></p>
+      <div class="pillars">
+        <div><h4>Individuality</h4><p>No two configurations need ever match.</p></div>
+        <div><h4>Craftsmanship</h4><p>Proportion, finish and detail over spectacle.</p></div>
+        <div><h4>Clarity</h4><p>Every price and policy stated openly.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section class="sec forest" id="guide" aria-labelledby="gdH">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Buying guide</p><h2 id="gdH">Choose with confidence.</h2><p class="lede">Short, practical guidance for the consideration stage, written to help you decide, not to push a sale.</p></div>
+    <div id="guideTabs"></div>
+  </div>
+</section>
+
+<!-- TRACKING -->
+<section class="sec char" id="tracking" aria-labelledby="trH">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Order tracking · Simulation</p><h2 id="trH">Follow your order.</h2><p class="lede">Enter a sample order ID, or track an order you place in this demo. No personal details are needed.</p></div>
+    <form class="track-form" id="trackForm">
+      <label for="trackInput" class="sr">Demonstration order ID</label>
+      <input id="trackInput" placeholder="AUR-2026-001" autocomplete="off" spellcheck="false">
+      <button class="btn btn-gold" type="submit">Track order</button>
+    </form>
+    <div class="chips" id="trackChips" role="group" aria-label="Sample and demo orders" style="margin-bottom:0"></div>
+    <div id="trackOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- CARE -->
+<section class="sec light" id="care" aria-labelledby="careH">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Customer care</p><h2 id="careH">When something goes wrong, we say so plainly.</h2><p class="lede">Questions, proposed policies and a service recovery simulator showing how AURÉVA would respond when things fail. Policies below are <strong>proposed</strong> for a hypothetical launch.</p></div>
+    <div class="care-grid">
+      <div>
+        <h3 style="margin-bottom:10px">Frequently asked questions</h3>
+        <div id="faq"></div>
+      </div>
+      <div style="color:var(--ivory)">
+        <div class="forest" style="padding:22px;margin-bottom:28px">
+          <h3 style="margin-bottom:6px">Simulated support assistant</h3>
+          <p class="small muted" style="color:var(--mut)">Pick a question. This assistant uses scripted answers; it does not collect messages.</p>
+          <div class="chat"><div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Assistant conversation"></div><div class="chat-qs" id="chatQs"></div></div>
+          <button class="link" id="chatClear" style="color:var(--gold)">Clear conversation</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:48px"><h3 style="margin-bottom:6px">Proposed policies and care</h3><p class="muted">None of these is an operational commitment. They show what AURÉVA would propose at launch.</p><div id="policyTabs"></div></div>
+    <div class="forest" style="margin-top:56px;padding:clamp(20px,4vw,40px);color:var(--ivory)">
+      <p class="eyebrow">Service recovery simulator</p>
+      <h3 style="font-size:2rem;margin-bottom:8px">Failure is a test of the brand.</h3>
+      <p class="muted" style="color:var(--mut)">Select a scenario to see the customer-focused response, resolution process and follow-up. Illustrative only; nothing is sent or stored.</p>
+      <div id="recTabs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="sec" id="plan" aria-labelledby="planH">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Business model &amp; launch plan</p><h2 id="planH">A coherent fictional business.</h2><p class="lede">AURÉVA is a B2C direct-to-consumer online retailer. Revenue comes from watch sales, customisation upgrades, premium straps and gift packaging. The path to purchase runs through every section of this site.</p></div>
+    <ol class="journey" style="color:#1b1d1c">
+      <li><b>Awareness</b><span>Homepage and the #signature campaign section</span></li>
+      <li><b>Consideration</b><span>Collections, comparison and buying guide</span></li>
+      <li><b>Decision</b><span>Product details and the Design Studio</span></li>
+      <li><b>Purchase</b><span>Shopping bag and simulated checkout</span></li>
+      <li><b>Post-purchase</b><span>Order tracking and customer care</span></li>
+    </ol>
+    <div class="light" style="padding:clamp(18px,3vw,36px);margin-top:20px">
+      <h3 style="margin-bottom:6px">Illustrative 90-day objective (SMART)</h3>
+      <div class="smart" style="margin-top:14px">
+        <div><h4>Specific</h4><p>Complete 60 customer orders for the Signature and custom watches via the website.</p></div>
+        <div><h4>Measurable</h4><p>Orders counted at checkout confirmation; customer acquisition cost = acquisition spend ÷ orders.</p></div>
+        <div><h4>Achievable</h4><p>At an assumed 2% conversion, 60 orders needs roughly 3,000 visits, reachable through organic social and referrals. An assumption, not a forecast.</p></div>
+        <div><h4>Relevant &amp; time-bound</h4><p>Within 90 days of a hypothetical launch, with CAC not exceeding ৳350 (a maximum acquisition spend of about ৳21,000).</p></div>
+      </div>
+      <div class="callout"><strong>Campaign URL strategy.</strong> A UTM-tagged link (<code>utm_source=instagram</code>, <code>utm_medium=organic_social</code>, <code>utm_campaign=aureva_launch</code>, <code>utm_content=signature_collection</code>) would sit in the Instagram bio. A short vanity URL such as <code>aureva.com.bd/launch</code> would redirect to it. <em>This vanity URL is a proposal only; it is not registered and does not exist.</em></div>
+      <h3 style="margin:28px 0 8px">Key performance indicators</h3>
+      <p class="small muted">Values below are <strong>simulated</strong>, computed only from your own activity in this browser. They are not real business performance.</p>
+      <div class="tscroll"><table class="kpi"><caption class="sr">Simulated KPI dashboard</caption><thead><tr><th scope="col">KPI</th><th scope="col">Definition</th><th scope="col">Simulated value</th></tr></thead><tbody id="kpiBody"></tbody></table></div>
+      <h3 style="margin:28px 0 8px">Stakeholders</h3>
+      <p class="muted">Component and strap suppliers (quality, lead time), delivery partners (nationwide reach, tracking), payment partners (reliability, fraud control), the hosting platform (uptime), regulators (consumer protection, e-commerce and data-protection rules to be verified with legal advice) and customers (trust, feedback, repeat purchase).</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <svg viewBox="0 0 200 40" width="190" role="img" aria-label="AURÉVA"><circle cx="20" cy="20" r="17" fill="none" stroke="#C9AA71" stroke-width="1.4"/><path d="M12.5 29 20 9l7.5 20" fill="none" stroke="#F5F1E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 22.5l5.2-3.2" stroke="#C9AA71" stroke-width="1.8" stroke-linecap="round"/><text x="46" y="27" font-family="Cormorant Garamond,Georgia,serif" font-size="23" letter-spacing="5.5" fill="#F5F1E8">AURÉVA</text></svg>
+        <p style="margin-top:14px"><em>Time. Defined by You.</em></p>
+        <p class="small">A fictional direct-to-consumer watch concept for an academic E-Business assignment.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#home">Home</a></li><li><a href="#collections">Collections</a></li><li><a href="#compare">Compare</a></li><li><a href="#studio">Design Your Watch</a></li><li><a href="#story">Our Story</a></li><li><a href="#guide">Buying Guide</a></li><li><a href="#signature">Signature Campaign</a></li><li><a href="#plan">Launch Plan</a></li></ul></div>
+      <div><h4>Customer care</h4><ul><li><a href="#tracking">Order Tracking</a></li><li><a href="#care">FAQ &amp; Assistant</a></li><li><a href="#care">Service Recovery</a></li><li><button class="link" id="clearData" style="color:var(--mut);padding:6px 0">Clear demonstration data</button></li></ul></div>
+      <div><h4>Proposed policies</h4><ul><li><a href="#care">12-month warranty (proposed)</a></li><li><a href="#care">Returns &amp; exchanges (proposed)</a></li><li><a href="#care">Delivery (proposed)</a></li></ul></div>
+    </div>
+    <div class="disc"><strong>Academic demonstration.</strong> AURÉVA is not a registered business. Products, prices, policies and orders are fictional; no goods are sold, no payments are taken and no personal data is requested. Reviews, ratings, testimonials, certifications and partnerships are deliberately absent because none exist.</div>
+    <div class="disc"><strong>Privacy statement.</strong> This site collects no personal information and makes no third-party requests. Your bag, wishlist, saved configuration and simulated order references are stored only in your browser (localStorage) and can be removed with “Clear demonstration data”.</div>
+    <p class="copy">© 2026 AURÉVA concept. Original wordmark, monogram and illustrations created for this demonstration.</p>
+  </div>
+</footer>
+
+<button class="ico" id="toTop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- Dialogs -->
+<dialog id="detailDlg" aria-labelledby="detailTitle"><div class="dlg-head"><h2 id="detailTitle">Details</h2><button class="ico" data-close aria-label="Close details"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="dlg-body" id="detailBody"></div></dialog>
+
+<dialog id="bagDlg" class="drawer" aria-labelledby="bagTitle"><div class="dlg-head"><h2 id="bagTitle">Shopping bag</h2><button class="ico" data-close aria-label="Close shopping bag"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="dlg-body"><div id="bagList"></div><div id="bagFoot"></div></div></dialog>
+
+<dialog id="checkoutDlg" aria-labelledby="coTitle"><div class="dlg-head"><h2 id="coTitle">Simulated checkout</h2><button class="ico" data-close aria-label="Close checkout"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="dlg-body" id="coBody"></div></dialog>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const money=n=>'৳'+Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let uid=0;
+
+/* ---------- DATA ---------- */
+const DIALS={obsidian:{n:'Obsidian black',a:'#2d3330',b:'#0b0d0c',dark:1,ink:'#e9dfc3',p:0},emerald:{n:'Emerald green',a:'#228064',b:'#0a3124',dark:1,ink:'#efe4c6',p:200},midnight:{n:'Midnight blue',a:'#3361b2',b:'#0a1836',dark:1,ink:'#eee6cf',p:200},ivory:{n:'Ivory white',a:'#fffdf6',b:'#dcd2ba',dark:0,ink:'#1d1f1e',p:0},champagne:{n:'Champagne gold',a:'#f0dcae',b:'#b59250',dark:0,ink:'#2a2214',p:350},burgundy:{n:'Burgundy',a:'#92303f',b:'#380913',dark:1,ink:'#f0dfc8',p:200}};
+const CASES={silver:{n:'Stainless silver',hi:'#fbfcfd',mid:'#b7bdc2',lo:'#656b71',p:0},gold:{n:'Champagne gold',hi:'#f6e4b8',mid:'#c9aa71',lo:'#765b2a',p:600},rose:{n:'Rose gold',hi:'#f8d3c4',mid:'#d49a85',lo:'#85503f',p:700},black:{n:'Matte black',hi:'#62676a',mid:'#2b2e30',lo:'#0c0d0e',p:400}};
+const STRAPS={leather_black:{n:'Classic black leather',kind:'leather',c1:'#2f2f2f',c2:'#111',st:'#cfc7b0',p:0,mat:'Leather'},leather_cognac:{n:'Cognac brown leather',kind:'leather',c1:'#bb7432',c2:'#6a3512',st:'#f3dfb7',p:150,mat:'Leather'},steel:{n:'Stainless steel bracelet',kind:'links',metal:'silver',p:900,mat:'Stainless steel'},gold_link:{n:'Gold-tone bracelet',kind:'links',metal:'gold',p:1100,mat:'Gold-tone steel'},milanese:{n:'Milanese mesh',kind:'mesh',p:700,mat:'Milanese mesh'},silicone:{n:'Sport silicone',kind:'silicone',c1:'#27493e',c2:'#0e2019',p:250,mat:'Silicone'}};
+const SIZES={36:{R:98,p:-200},40:{R:108,p:0},42:{R:116,p:150}};
+const STYLES={minimal:{n:'Minimalist',p:0},roman:{n:'Roman numerals',p:200},classic:{n:'Classic indices',p:0}};
+const PACK={standard:{n:'Standard packaging',p:0},gift:{n:'Premium gift box',p:390}};
+const ENGR=[{k:'none',t:'No engraving',p:0},{k:'e1',t:'Make Every Second Yours',p:250},{k:'e2',t:'Time. Defined by You.',p:250},{k:'e3',t:'AURÉVA Demo Edition',p:250},{k:'e4',t:'Concept Piece No. 001',p:250}];
+const P=[
+{id:'signature',name:'Signature',col:'Everyday',price:4490,mv:'Quartz',wr:'30 m',tag:'The quiet reference',desc:'An obsidian dial with classic indices on black leather. The foundation of the range and the place most stories start.',cfg:{dial:'obsidian',case:'silver',strap:'leather_black',size:40,style:'classic'}},
+{id:'midnight',name:'Midnight',col:'Everyday',price:5290,mv:'Automatic',wr:'50 m',tag:'Evening blue, daytime steel',desc:'A deep midnight-blue dial with minimalist markers on a stainless bracelet. Understated for the office, composed after dark.',cfg:{dial:'midnight',case:'silver',strap:'steel',size:40,style:'minimal'}},
+{id:'heritage',name:'Heritage',col:'Dress',price:6490,mv:'Automatic',wr:'30 m',tag:'Roman numerals, warm metal',desc:'An ivory dial with Roman numerals in a champagne-gold case, paired with cognac leather for a traditional dress watch spirit.',cfg:{dial:'ivory',case:'gold',strap:'leather_cognac',size:40,style:'roman'}},
+{id:'emerald',name:'Emerald',col:'Statement',price:5990,mv:'Automatic',wr:'50 m',tag:'Colour with composure',desc:'A saturated emerald sunburst dial framed in champagne gold. The signature colour of the brand.',cfg:{dial:'emerald',case:'gold',strap:'leather_black',size:40,style:'classic'}},
+{id:'luna',name:'Luna',col:'Dress',price:4790,mv:'Quartz',wr:'30 m',tag:'Slim, soft, 36 mm',desc:'A champagne dial in a rose-gold 36 mm case with a fine Milanese mesh strap. Light on the wrist.',cfg:{dial:'champagne',case:'rose',strap:'milanese',size:36,style:'minimal'}},
+{id:'monarch',name:'Monarch',col:'Statement',price:7490,mv:'Automatic',wr:'50 m',tag:'The flagship concept',desc:'An obsidian dial with Roman numerals in a 42 mm gold case on a gold-tone bracelet. Presence without noise.',cfg:{dial:'obsidian',case:'gold',strap:'gold_link',size:42,style:'roman'}},
+{id:'minimal',name:'Minimal',col:'Everyday',price:3490,mv:'Quartz',wr:'50 m',tag:'The entry point',desc:'An ivory dial in a matte black case with sport silicone. Quiet, light and made for every day.',cfg:{dial:'ivory',case:'black',strap:'silicone',size:40,style:'minimal'}},
+{id:'eclipse',name:'Eclipse',col:'Statement',price:6990,mv:'Automatic',wr:'50 m',tag:'Dark case, deep red',desc:'A burgundy dial in a matte black 42 mm case on a steel bracelet. Dramatic, but never loud.',cfg:{dial:'burgundy',case:'black',strap:'steel',size:42,style:'classic'}}
+];
+const prod=id=>P.find(p=>p.id===id);
+const DEFAULT={dial:'obsidian',case:'silver',strap:'leather_black',size:40,style:'classic',pack:'standard',engr:'none'};
+const STUDIO_BASE=3990;
+
+/* ---------- STATE ---------- */
+const KEY='aureva_demo_v1';
+const fresh=()=>({bag:[],wish:[],compare:[],orders:[],seq:3,saved:null,promo:false,m:{visits:0,carts:0,adds:0,items:0,custom:0,checkouts:0,orders:0,rev:0,campaign:0}});
+let S=fresh();
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object'){S=Object.assign(fresh(),r);S.m=Object.assign(fresh().m,r.m||{});}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+
+/* ---------- WATCH RENDERER ---------- */
+function strapSVG(id,S_,cx,cy,R,sw){
+  const t0=cy-R+16,b0=cy+R-16,x0=cx-sw/2,x1=cx+sw/2;let s='';
+  if(S_.kind==='leather'||S_.kind==='silicone'){
+    const g=id+'sg';
+    s+=`<linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="${S_.c2}"/><stop offset=".5" stop-color="${S_.c1}"/><stop offset="1" stop-color="${S_.c2}"/></linearGradient>`;
+    s+=`<path d="M${x0} ${t0}L${x0+6} 30H${x1-6}L${x1} ${t0}Z" fill="url(#${g})"/><path d="M${x0} ${b0}L${x0+6} 570H${x1-6}L${x1} ${b0}Z" fill="url(#${g})"/>`;
+    if(S_.kind==='leather'){
+      const st=S_.st;
+      [[x0+11,x0+15],[x1-11,x1-15]].forEach(([a,b])=>{s+=`<path d="M${a} ${t0-4}L${b} 38" stroke="${st}" stroke-width="1.3" stroke-dasharray="5 4" fill="none" opacity=".85"/><path d="M${a} ${b0+4}L${b} 562" stroke="${st}" stroke-width="1.3" stroke-dasharray="5 4" fill="none" opacity=".85"/>`;});
+      s+=`<path d="M${x0+3} ${t0}L${x0+8} 30" stroke="rgba(255,255,255,.1)" fill="none"/>`;
+      for(let i=0;i<5;i++)s+=`<circle cx="${cx}" cy="${b0+60+i*36}" r="3.4" fill="#050505" stroke="rgba(255,255,255,.2)"/>`;
+    }else{
+      for(let i=0;i<7;i++){const y=t0-14-i*20;s+=`<path d="M${x0+4} ${y}H${x1-4}" stroke="rgba(0,0,0,.28)" stroke-width="1.4"/>`;}
+      for(let i=0;i<5;i++)s+=`<circle cx="${cx}" cy="${b0+60+i*36}" r="4.2" fill="#04100c" stroke="rgba(255,255,255,.14)"/>`;
+      s+=`<path d="M${x0+8} ${b0} V570M${x1-8} ${b0} V570M${x0+8} ${t0} V30M${x1-8} ${t0} V30" stroke="rgba(0,0,0,.22)" fill="none"/>`;
+    }
+  }else if(S_.kind==='links'){
+    const M=CASES[S_.metal],g=id+'lg';
+    s+=`<linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${M.hi}"/><stop offset=".5" stop-color="${M.mid}"/><stop offset="1" stop-color="${M.lo}"/></linearGradient>`;
+    const row=(y,i)=>{const rw=sw-i*1.1,sd=rw*.285,cw=rw*.39;return `<rect x="${cx-rw/2}" y="${y}" width="${sd}" height="28" rx="4" fill="url(#${g})" stroke="rgba(0,0,0,.4)" stroke-width=".8"/><rect x="${cx-cw/2}" y="${y}" width="${cw}" height="28" rx="4" fill="url(#${g})" stroke="rgba(0,0,0,.4)" stroke-width=".8"/><rect x="${cx+rw/2-sd}" y="${y}" width="${sd}" height="28" rx="4" fill="url(#${g})" stroke="rgba(0,0,0,.4)" stroke-width=".8"/><path d="M${cx-cw/2+4} ${y+4}H${cx+cw/2-4}" stroke="rgba(255,255,255,.45)" stroke-width="1"/>`;};
+    for(let i=0;i<6;i++){s+=row(t0-22-i*30,i);s+=row(b0-6+i*30,i);}
+  }else{
+    const M=CASES.silver,g=id+'mg',p=id+'mp';
+    s+=`<pattern id="${p}" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="${M.mid}"/><path d="M0 .5H3" stroke="${M.hi}" stroke-width=".9"/><path d="M0 2H3" stroke="${M.lo}" stroke-width=".6"/></pattern>`;
+    s+=`<linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>`;
+    [[30,t0],[b0,570]].forEach(([a,b])=>{s+=`<rect x="${x0}" y="${a}" width="${sw}" height="${b-a}" fill="url(#${p})"/><rect x="${x0}" y="${a}" width="${sw}" height="${b-a}" fill="url(#${g})"/>`;});
+    for(let i=0;i<3;i++)s+=`<path d="M${x0} ${b0+90+i*50}H${x1}" stroke="rgba(0,0,0,.25)"/>`;
+  }
+  return s;
+}
+function watchSVG(o){
+  const id='w'+(++uid),D=DIALS[o.dial],C=CASES[o.case],St=STRAPS[o.strap],R=SIZES[o.size].R,cx=200,cy=300,dr=R-15,sw=Math.round(R*1.22);
+  const vb={full:'0 0 400 600',card:'30 105 340 390',thumb:'62 170 276 260'}[o.crop||'full'];
+  const rad=a=>a*Math.PI/180,ink=D.ink,live=!!o.live;
+  const T=o.time||[10,10,36];const ah=(T[0]%12)*30+T[1]*.5,am=T[1]*6+T[2]*.1,as=T[2]*6;
+  let mk='';
+  if(o.style==='roman'){
+    const rm=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+    rm.forEach((t,i)=>{const a=rad(i*30),r=dr*.72;mk+=`<text x="${(cx+r*Math.sin(a)).toFixed(1)}" y="${(cy-r*Math.cos(a)).toFixed(1)}" fill="${ink}" font-size="${(dr*.15).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,Georgia,serif">${t}</text>`;});
+    mk+=`<circle cx="${cx}" cy="${cy}" r="${(dr*.93).toFixed(1)}" fill="none" stroke="${ink}" stroke-opacity=".55" stroke-width=".8"/>`;
+    for(let i=0;i<60;i++){const a=rad(i*6),r1=dr*.93,r2=dr*.97;mk+=`<path d="M${(cx+r1*Math.sin(a)).toFixed(1)} ${(cy-r1*Math.cos(a)).toFixed(1)}L${(cx+r2*Math.sin(a)).toFixed(1)} ${(cy-r2*Math.cos(a)).toFixed(1)}" stroke="${ink}" stroke-opacity=".6" stroke-width=".7"/>`;}
+  }else if(o.style==='classic'){
+    for(let i=0;i<60;i++){if(i%5===0)continue;const a=rad(i*6),r1=dr*.955,r2=dr*.915;mk+=`<path d="M${(cx+r1*Math.sin(a)).toFixed(1)} ${(cy-r1*Math.cos(a)).toFixed(1)}L${(cx+r2*Math.sin(a)).toFixed(1)} ${(cy-r2*Math.cos(a)).toFixed(1)}" stroke="${ink}" stroke-opacity=".65" stroke-width=".9"/>`;}
+    for(let i=0;i<12;i++){const q=i%3===0,w=q?5.5:3.6,h=dr*(q?.16:.13);const bar=(dx)=>`<rect x="${cx-w/2+dx}" y="${(cy-dr*.9).toFixed(1)}" width="${w}" height="${h.toFixed(1)}" fill="${ink}" transform="rotate(${i*30} ${cx} ${cy})"/>`;mk+=i===0?bar(-4.5)+bar(4.5):bar(0);}
+  }else{
+    for(let i=0;i<12;i++){const q=i%3===0,w=q?2.8:1.5,h=dr*(q?.16:.075);mk+=`<rect x="${cx-w/2}" y="${(cy-dr*.9).toFixed(1)}" width="${w}" height="${h.toFixed(1)}" fill="${ink}" transform="rotate(${i*30} ${cx} ${cy})"/>`;}
+  }
+  let rays='';for(let i=0;i<120;i++){const a=rad(i*3);rays+=`<path d="M${cx} ${cy}L${(cx+dr*Math.sin(a)).toFixed(1)} ${(cy-dr*Math.cos(a)).toFixed(1)}" stroke="${i%2?'rgba(0,0,0,.07)':'rgba(255,255,255,.055)'}" stroke-width="1.6"/>`;}
+  const hf=D.dark?'#f1e9d2':'#1c1e1d',acc=D.dark?'#C9AA71':'#b3402e';
+  const hL=dr*.5,mL=dr*.78;
+  const hand=(cls,d,ang)=>`<g class="${cls}" style="transform-origin:200px 300px;transform:rotate(${ang}deg)"><path d="${d}" transform="translate(200 300)" fill="${hf}" stroke="rgba(0,0,0,.5)" stroke-width=".6"/></g>`;
+  const lugs=[[cx-sw/2-11,cy-R-8],[cx+sw/2-2,cy-R-8],[cx-sw/2-11,cy+R-30],[cx+sw/2-2,cy+R-30]].map(([x,y])=>`<rect x="${x}" y="${y}" width="13" height="38" rx="5" fill="url(#${id}cg)" stroke="rgba(0,0,0,.45)" stroke-width=".8"/>`).join('');
+  const label=`${D.n} dial, ${C.n} case, ${St.n}, ${o.size} mm, ${STYLES[o.style].n.toLowerCase()} style`;
+  return `<svg viewBox="${vb}" role="img" aria-label="Watch: ${label}" xmlns="http://www.w3.org/2000/svg"${live?' data-live="1"':''}><defs>
+<linearGradient id="${id}cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.hi}"/><stop offset=".28" stop-color="${C.mid}"/><stop offset=".5" stop-color="${C.lo}"/><stop offset=".72" stop-color="${C.mid}"/><stop offset="1" stop-color="${C.hi}"/></linearGradient>
+<linearGradient id="${id}cr" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.hi}"/><stop offset=".4" stop-color="${C.lo}"/><stop offset=".6" stop-color="${C.mid}"/><stop offset="1" stop-color="${C.hi}"/></linearGradient>
+<radialGradient id="${id}dg" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="${D.a}"/><stop offset="1" stop-color="${D.b}"/></radialGradient>
+<linearGradient id="${id}gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="${id}mk" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="570"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".14" stop-color="#fff" stop-opacity=".45"/><stop offset=".26" stop-color="#fff"/><stop offset=".74" stop-color="#fff"/><stop offset=".86" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="${id}m"><rect x="0" y="0" width="400" height="600" fill="url(#${id}mk)"/></mask>
+<filter id="${id}sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000" flood-opacity=".55"/></filter>
+<filter id="${id}br" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".015 .9" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 -.5"/></filter>
+<filter id="${id}hs" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="1.5" dy="3" stdDeviation="1.6" flood-color="#000" flood-opacity=".5"/></filter>
+<clipPath id="${id}cc"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><clipPath id="${id}dc"><circle cx="${cx}" cy="${cy}" r="${dr}"/></clipPath>
+</defs>
+<g mask="url(#${id}m)">${strapSVG(id,St,cx,cy,R,sw)}</g>
+<g filter="url(#${id}sh)">${lugs}<rect x="${cx+R-3}" y="${cy-10}" width="15" height="20" rx="3" fill="url(#${id}cg)" stroke="rgba(0,0,0,.5)" stroke-width=".8"/><path d="M${cx+R+3} ${cy-8}V${cy+8}M${cx+R+7} ${cy-8}V${cy+8}M${cx+R+11} ${cy-8}V${cy+8}" stroke="rgba(0,0,0,.35)"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${id}cg)" stroke="rgba(0,0,0,.5)" stroke-width="1"/></g>
+<g clip-path="url(#${id}cc)"><rect x="${cx-R}" y="${cy-R}" width="${R*2}" height="${R*2}" fill="#fff" filter="url(#${id}br)" opacity=".16"/></g>
+<circle cx="${cx}" cy="${cy}" r="${R-7}" fill="none" stroke="url(#${id}cr)" stroke-width="6"/>
+<circle cx="${cx}" cy="${cy}" r="${dr+3}" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="3"/>
+<circle cx="${cx}" cy="${cy}" r="${dr}" fill="url(#${id}dg)"/>
+<g clip-path="url(#${id}dc)">${rays}<circle cx="${cx}" cy="${cy}" r="${dr-1}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3"/></g>
+${mk}
+<text x="${cx}" y="${(cy-dr*.36).toFixed(1)}" text-anchor="middle" font-size="${(dr*.08).toFixed(1)}" fill="${ink}" font-family="Cormorant Garamond,Georgia,serif" style="letter-spacing:2.4px">AURÉVA</text>
+<text x="${cx}" y="${(cy+dr*.42).toFixed(1)}" text-anchor="middle" font-size="${(dr*.052).toFixed(1)}" fill="${ink}" opacity=".72" font-family="Inter,system-ui,sans-serif" style="letter-spacing:1.8px">${esc((o.mv||'AUTOMATIC').toUpperCase())}</text>
+<g filter="url(#${id}hs)">
+${hand('hh',`M0 ${-hL}L3.8 ${-hL*.22}L2.8 13H-2.8L-3.8 ${-hL*.22}Z`,ah)}
+${hand('mh',`M0 ${-mL}L2.8 ${-mL*.15}L2.2 16H-2.2L-2.8 ${-mL*.15}Z`,am)}
+<g class="sh" style="transform-origin:200px 300px;transform:rotate(${as}deg)"><path d="M0 24V${-dr*.86}" transform="translate(200 300)" stroke="${acc}" stroke-width="1.3"/><circle cx="200" cy="316" r="3.6" fill="${acc}"/></g>
+<circle cx="${cx}" cy="${cy}" r="4.6" fill="${hf}" stroke="rgba(0,0,0,.5)" stroke-width=".6"/><circle cx="${cx}" cy="${cy}" r="1.6" fill="${acc}"/>
+</g>
+<g clip-path="url(#${id}dc)"><ellipse cx="${(cx-dr*.3).toFixed(1)}" cy="${(cy-dr*.5).toFixed(1)}" rx="${(dr*.85).toFixed(1)}" ry="${(dr*.36).toFixed(1)}" transform="rotate(-35 ${cx} ${cy})" fill="url(#${id}gl)"/></g>
+<path d="M${cx-dr*.9} ${cy-dr*.3}A${dr*.95} ${dr*.95} 0 0 1 ${cx-dr*.3} ${cy-dr*.9}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+</svg>`;
+}
+function tick(){
+  const d=new Date(),s=d.getSeconds(),m=d.getMinutes()+s/60,h=(d.getHours()%12)+m/60;
+  $$('svg[data-live]').forEach(sv=>{
+    const set=(c,a,tr)=>{const e=$('.'+c,sv);if(!e)return;const prev=+e.dataset.p||0;e.style.transition=(reduce||a<prev||!tr)?'none':'transform .3s cubic-bezier(.4,2.2,.6,1)';e.style.transform=`rotate(${a}deg)`;e.dataset.p=a;};
+    set('hh',h*30,0);set('mh',m*6,0);set('sh',s*6,1);
+  });
+}
+const cfgOf=p=>Object.assign({},p.cfg,{pack:'standard',engr:'none'});
+const thumbSVG=(cfg,mv)=>watchSVG(Object.assign({},cfg,{crop:'thumb',mv}));
+const mvOfCfg=c=>c.mv||'Quartz';
+
+/* ---------- UI HELPERS ---------- */
+function toast(msg,act){
+  const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');
+  t.innerHTML=`<span>${esc(msg)}</span>`;
+  if(act){const b=document.createElement('button');b.textContent=act.label;b.onclick=()=>{act.fn();t.remove();};t.appendChild(b);}
+  $('#toasts').appendChild(t);setTimeout(()=>t.remove(),act?5200:3400);
+}
+const open=d=>{if(!d.open){d.showModal();document.body.classList.add('lock');}};
+$$('dialog').forEach(d=>{
+  d.addEventListener('close',()=>{if(!$$('dialog[open]').length)document.body.classList.remove('lock');});
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  $$('[data-close]',d).forEach(b=>b.addEventListener('click',()=>d.close()));
+});
+function buildTabs(root,items,label){
+  const u='t'+(++uid);
+  root.innerHTML=`<div class="tablist" role="tablist" aria-label="${esc(label)}">${items.map((t,i)=>`<button role="tab" id="${u}-t${i}" aria-controls="${u}-p${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(t.label)}</button>`).join('')}</div>${items.map((t,i)=>`<div role="tabpanel" id="${u}-p${i}" aria-labelledby="${u}-t${i}" class="tabpanel"${i?' hidden':''} tabindex="0">${t.html}</div>`).join('')}`;
+  const tabs=$$('[role=tab]',root),panels=$$('[role=tabpanel]',root);
+  const sel=i=>tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;panels[j].hidden=j!==i;});
+  tabs.forEach((b,i)=>{b.addEventListener('click',()=>sel(i));b.addEventListener('keydown',e=>{let n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;if(n!==null){e.preventDefault();sel(n);tabs[n].focus();}});});
+}
+const heart='<svg class="hs" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.7A4.6 4.6 0 0 1 12 7.2a4.6 4.6 0 0 1 8 2.6c0 5.8-8 10.7-8 10.7z"/></svg>';
+const goto=id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:reduce?'auto':'smooth'});};
+
+/* ---------- HERO & SIGNATURE ---------- */
+$('#heroWatch').insertAdjacentHTML('afterbegin',watchSVG({dial:'emerald',case:'gold',strap:'leather_black',size:40,style:'classic',mv:'Automatic',live:1}));
+$('#sigWatch').innerHTML=watchSVG(Object.assign({},prod('signature').cfg,{mv:'Quartz',live:1}));
+
+/* ---------- CATALOGUE ---------- */
+const F={col:'all',q:'',sort:'featured'};
+const COLS=['Everyday','Dress','Statement'];
+function renderChips(){
+  const items=[['all','All']].concat(COLS.map(c=>[c,c]),[['saved','Saved ('+S.wish.length+')']]);
+  $('#chips').innerHTML=items.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${F.col===k}">${l}</button>`).join('');
+}
+function cardHTML(p){
+  const w=S.wish.includes(p.id),c=S.compare.includes(p.id);
+  return `<article class="card" data-id="${p.id}"><div class="card-vis"><button class="ico heart" data-act="wish" aria-pressed="${w}" aria-label="${w?'Remove':'Add'} AURÉVA ${p.name} ${w?'from':'to'} wishlist">${heart}</button><button class="vis-btn" data-act="detail" aria-label="View details for AURÉVA ${p.name}">${watchSVG(Object.assign({},p.cfg,{crop:'card',mv:p.mv}))}</button></div>
+  <div class="card-body"><p class="eyebrow" style="margin-bottom:6px">${p.col} · Concept</p><h3>AURÉVA ${p.name}</h3><p class="small" style="margin:2px 0;color:var(--mut-l)">${p.tag}</p><p class="price">${money(p.price)}</p><p class="specs">${p.cfg.size} mm · ${p.mv} · ${STRAPS[p.cfg.strap].mat}</p>
+  <div class="card-actions"><button class="btn btn-dark btn-sm" data-act="add">Add to bag</button><button class="btn btn-sm" data-act="custom">Customize</button></div>
+  <div class="card-links"><button class="link" data-act="detail">Details</button><button class="link" data-act="cmp" aria-pressed="${c}">${c?'In comparison':'Compare'}</button></div></div></article>`;
+}
+function renderGrid(){
+  renderChips();
+  let list=P.filter(p=>(F.col==='all'||(F.col==='saved'?S.wish.includes(p.id):p.col===F.col)));
+  const q=F.q.trim().toLowerCase();
+  if(q)list=list.filter(p=>[p.name,p.col,p.mv,p.tag,p.desc,STRAPS[p.cfg.strap].mat,DIALS[p.cfg.dial].n,CASES[p.cfg.case].n].join(' ').toLowerCase().includes(q));
+  if(F.sort==='low')list.sort((a,b)=>a.price-b.price);else if(F.sort==='high')list.sort((a,b)=>b.price-a.price);else if(F.sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
+  $('#count').textContent=list.length?`Showing ${list.length} of ${P.length} concept watches`:'No watches to show';
+  $('#grid').innerHTML=list.length?list.map(cardHTML).join(''):`<div class="empty"><h3>${F.col==='saved'&&!q?'Your wishlist is empty':'No watches match your search'}</h3><p class="muted">${F.col==='saved'&&!q?'Tap the heart on any watch to save it here.':'Try a different word or clear the filters.'}</p><button class="btn btn-dark" id="resetFilters">Show all watches</button></div>`;
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;F.col=b.dataset.k;renderGrid();$(`.chip[data-k="${F.col}"]`).focus();});
+$('#q').addEventListener('input',e=>{F.q=e.target.value;renderGrid();});
+$('#sort').addEventListener('change',e=>{F.sort=e.target.value;renderGrid();});
+$('#grid').addEventListener('click',e=>{
+  if(e.target.id==='resetFilters'){F.col='all';F.q='';F.sort='featured';$('#q').value='';$('#sort').value='featured';renderGrid();return;}
+  const b=e.target.closest('[data-act]');if(!b)return;const card=b.closest('.card');if(!card)return;act(b.dataset.act,card.dataset.id);
+});
+function act(a,id){
+  const p=prod(id);
+  if(a==='detail')showDetail(id);
+  else if(a==='add')addToBag({name:'AURÉVA '+p.name,cfg:cfgOf(p),mv:p.mv,price:p.price,model:true});
+  else if(a==='custom'){startFrom(id);goto('studio');toast(`Loaded AURÉVA ${p.name} into the Studio.`);}
+  else if(a==='wish')toggleWish(id);
+  else if(a==='cmp')toggleCmp(id);
+}
+function toggleWish(id){
+  const i=S.wish.indexOf(id);if(i>-1){S.wish.splice(i,1);toast('Removed from wishlist.');}else{S.wish.push(id);toast('Saved to wishlist.');}
+  save();renderGrid();if($('#detailDlg').open)showDetail(id,true);
+}
+function toggleCmp(id){
+  const i=S.compare.indexOf(id);
+  if(i>-1)S.compare.splice(i,1);else if(S.compare.length>=3){toast('You can compare up to three watches.');return;}else{S.compare.push(id);toast('Added to comparison.',{label:'View',fn:()=>goto('compare')});}
+  save();renderGrid();renderCmp();if($('#detailDlg').open)showDetail(id,true);
+}
+function showDetail(id,keep){
+  const p=prod(id),w=S.wish.includes(id),c=S.compare.includes(id),cf=p.cfg;
+  $('#detailTitle').textContent='AURÉVA '+p.name;
+  $('#detailBody').innerHTML=`<div class="detail" data-id="${id}"><div class="vis">${watchSVG(Object.assign({},cf,{mv:p.mv,live:1}))}</div><div>
+  <p class="eyebrow">${p.col} · Fictional concept product</p><p style="font:500 2rem var(--serif);color:var(--gold);margin:0 0 8px">${money(p.price)}</p><p>${esc(p.desc)}</p>
+  <table class="spec"><tbody><tr><th scope="row">Case</th><td>${CASES[cf.case].n}, ${cf.size} mm</td></tr><tr><th scope="row">Dial</th><td>${DIALS[cf.dial].n}, ${STYLES[cf.style].n.toLowerCase()}</td></tr><tr><th scope="row">Strap</th><td>${STRAPS[cf.strap].n}</td></tr><tr><th scope="row">Movement</th><td>${p.mv}</td></tr><tr><th scope="row">Water resistance</th><td>${p.wr} (proposed)</td></tr><tr><th scope="row">Customisation</th><td>Available in the Studio</td></tr></tbody></table>
+  <p class="small muted">Specifications describe a fictional concept. No such product is manufactured or sold.</p>
+  <div class="btn-row"><button class="btn btn-gold" data-act="add">Add to bag</button><button class="btn" data-act="custom">Customize</button><button class="btn" data-act="wish" aria-pressed="${w}">${w?'Saved':'Save to wishlist'}</button><button class="btn" data-act="cmp" aria-pressed="${c}">${c?'Remove from compare':'Compare'}</button></div></div></div>`;
+  if(!keep){open($('#detailDlg'));}
+  tick();
+}
+$('#detailBody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=$('.detail',$('#detailBody')).dataset.id;if(b.dataset.act==='custom')$('#detailDlg').close();act(b.dataset.act,id);});
+
+/* ---------- COMPARE ---------- */
+function renderCmp(){
+  const sel=$('#cmpAdd');
+  sel.innerHTML='<option value="">Add a watch…</option>'+P.filter(p=>!S.compare.includes(p.id)).map(p=>`<option value="${p.id}">AURÉVA ${p.name} — ${money(p.price)}</option>`).join('');
+  sel.disabled=S.compare.length>=3;
+  const list=S.compare.map(prod);
+  $('#cmpHint').textContent=list.length===0?'':list.length<2?'Add at least one more watch to compare.':`Comparing ${list.length} of up to 3 watches.`;
+  if(!list.length){$('#cmpOut').innerHTML='<div class="quote-box">Nothing to compare yet. Choose watches from the list above or use the Compare button in the catalogue.</div>';return;}
+  const rows=[['Price',p=>money(p.price)],['Case size',p=>p.cfg.size+' mm'],['Movement',p=>p.mv],['Strap material',p=>STRAPS[p.cfg.strap].mat],['Water resistance',p=>p.wr+' (proposed)'],['Design style',p=>STYLES[p.cfg.style].n+', '+DIALS[p.cfg.dial].n.toLowerCase()+' dial'],['Customisation',()=>'Yes, in the Studio']];
+  $('#cmpOut').innerHTML=`<div class="cmp-wrap"><table class="cmp"><caption class="sr">Watch comparison</caption><thead><tr><td></td>${list.map(p=>`<th scope="col"><div class="thumb">${watchSVG(Object.assign({},p.cfg,{crop:'thumb',mv:p.mv}))}</div>AURÉVA ${p.name}<br><button class="link" data-rm="${p.id}" style="font-size:.78rem">Remove</button></th>`).join('')}</tr></thead><tbody>${rows.map(([l,f])=>`<tr><th scope="row">${l}</th>${list.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+$('#cmpAdd').addEventListener('change',e=>{if(e.target.value)toggleCmp(e.target.value);});
+$('#cmpClear').addEventListener('click',()=>{S.compare=[];save();renderCmp();renderGrid();toast('Comparison cleared.');});
+$('#cmpOut').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b)toggleCmp(b.dataset.rm);});
+
+/* ---------- STUDIO ---------- */
+let cfg=Object.assign({},DEFAULT),baseId=null;
+const swSty=(a,b)=>`<i class="sw" style="background:radial-gradient(circle at 35% 30%,${a},${b})"></i>`;
+const dPrice=p=>p>0?'+'+money(p):p<0?'−'+money(-p):'Included';
+function group(name,legend,items){return `<fieldset class="optgrp"><legend>${legend}</legend><div class="opts">${items.map(([k,l,p,sw])=>`<label class="opt"><input type="radio" name="${name}" value="${k}"><span class="optface">${sw||''}<span><span class="optname">${l}</span><span class="optprice">${dPrice(p)}</span></span></span></label>`).join('')}</div></fieldset>`;}
+function buildControls(){
+  $('#studioControls').innerHTML=
+   group('dial','Dial colour',Object.entries(DIALS).map(([k,d])=>[k,d.n,d.p,swSty(d.a,d.b)]))+
+   group('case','Case finish',Object.entries(CASES).map(([k,c])=>[k,c.n,c.p,swSty(c.hi,c.lo)]))+
+   group('strap','Strap',Object.entries(STRAPS).map(([k,s])=>[k,s.n,s.p,s.kind==='links'?swSty(CASES[s.metal].hi,CASES[s.metal].lo):s.kind==='mesh'?swSty('#e8ebee','#7b8187'):swSty(s.c1,s.c2)]))+
+   group('size','Case size',Object.entries(SIZES).map(([k,s])=>[k,k+' mm',s.p]))+
+   group('style','Dial style',Object.entries(STYLES).map(([k,s])=>[k,s.n,s.p]))+
+   group('pack','Packaging',Object.entries(PACK).map(([k,s])=>[k,s.n,s.p]))+
+   group('engr','Simulated engraving (preset text only)',ENGR.map(e=>[e.k,e.t,e.p]));
+  $('#startFrom').innerHTML='<option value="">Studio build (blank canvas)</option>'+P.map(p=>`<option value="${p.id}">AURÉVA ${p.name} — ${money(p.price)}</option>`).join('');
+}
+const delta=c=>DIALS[c.dial].p+CASES[c.case].p+STRAPS[c.strap].p+SIZES[c.size].p+STYLES[c.style].p;
+const studioBase=()=>baseId?prod(baseId).price-delta(prod(baseId).cfg):STUDIO_BASE;
+const engrOf=c=>ENGR.find(e=>e.k===c.engr);
+const totalOf=(c,b)=>b+delta(c)+PACK[c.pack].p+engrOf(c).p;
+const studioName=()=>baseId?`AURÉVA ${prod(baseId).name} · Custom`:'AURÉVA Studio Build';
+const studioMv=()=>baseId?prod(baseId).mv:'Automatic';
+function addWorking(n){const d=new Date();while(n>0){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==5&&w!==6)n--;}return d;}
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function insetSVG(){
+  const C=CASES[cfg.case],e=engrOf(cfg),g=cfg.pack==='gift',txt=cfg.engr==='none'?'PLAIN CASEBACK':e.t.toUpperCase();
+  const cb=`<svg viewBox="0 0 120 120" role="img" aria-label="Caseback preview: ${esc(e.t)}"><defs><linearGradient id="ibg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.hi}"/><stop offset=".5" stop-color="${C.lo}"/><stop offset="1" stop-color="${C.mid}"/></linearGradient><path id="ibp" d="M60 92A32 32 0 1 1 60.01 92"/></defs><circle cx="60" cy="60" r="54" fill="url(#ibg)" stroke="rgba(0,0,0,.5)"/><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(0,0,0,.4)"/><text font-size="${txt.length>20?5.2:6.2}" fill="rgba(0,0,0,.65)" font-family="Inter,sans-serif" style="letter-spacing:1px"><textPath href="#ibp" startOffset="50%" text-anchor="middle">${esc(txt)}</textPath></text><text x="60" y="58" text-anchor="middle" font-size="9" fill="rgba(0,0,0,.6)" font-family="Georgia,serif" style="letter-spacing:2px">AURÉVA</text><text x="60" y="70" text-anchor="middle" font-size="4.6" fill="rgba(0,0,0,.55)" font-family="Inter,sans-serif" style="letter-spacing:1px">CONCEPT · ${cfg.size} MM</text></svg>`;
+  const bx=g?`<svg viewBox="0 0 160 120" role="img" aria-label="Premium gift box"><rect x="14" y="40" width="132" height="68" fill="#10251F" stroke="#C9AA71"/><rect x="8" y="28" width="144" height="22" fill="#163329" stroke="#C9AA71"/><rect x="74" y="28" width="12" height="80" fill="#C9AA71"/><path d="M80 28C60 6 44 14 56 28zM80 28C100 6 116 14 104 28z" fill="#C9AA71" stroke="#765b2a"/><text x="80" y="82" text-anchor="middle" font-size="9" fill="#C9AA71" font-family="Georgia,serif" style="letter-spacing:2px" opacity="0">AURÉVA</text></svg>`:`<svg viewBox="0 0 160 120" role="img" aria-label="Standard packaging"><rect x="22" y="36" width="116" height="62" fill="#232725" stroke="rgba(255,255,255,.3)"/><rect x="18" y="30" width="124" height="14" fill="#2f3532" stroke="rgba(255,255,255,.3)"/><text x="80" y="76" text-anchor="middle" font-size="10" fill="#C9AA71" font-family="Georgia,serif" style="letter-spacing:3px">AURÉVA</text></svg>`;
+  $('#insets').innerHTML=`<div class="inset">${cb}Caseback: ${esc(e.t)}</div><div class="inset">${bx}${PACK[cfg.pack].n}</div>`;
+}
+function updateStudio(anim){
+  $$('#studioControls input').forEach(i=>{i.checked=String(cfg[i.name])===i.value;});
+  const stage=$('#stage');stage.innerHTML=watchSVG(Object.assign({},cfg,{size:+cfg.size,mv:studioMv(),live:1}));
+  if(anim&&!reduce){const sv=$('svg',stage);sv.classList.add('swap');}
+  tick();insetSVG();
+  const base=studioBase(),tot=totalOf(cfg,base),e=engrOf(cfg);
+  $('#pbarTotal').textContent=money(tot);$('#sumTotal').textContent=money(tot);
+  $('#sumList').innerHTML=[['Model',studioName()],['Dial',DIALS[cfg.dial].n+' · '+STYLES[cfg.style].n],['Case',CASES[cfg.case].n+' · '+cfg.size+' mm'],['Strap',STRAPS[cfg.strap].n],['Packaging',PACK[cfg.pack].n],['Engraving',e.t]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+  $('#sumLines').innerHTML='<strong style="color:var(--ivory)">Price breakdown</strong><br>'+[['Base'+(baseId?' ('+prod(baseId).name+')':''),base],['Dial',DIALS[cfg.dial].p],['Case finish',CASES[cfg.case].p],['Strap',STRAPS[cfg.strap].p],['Size',SIZES[cfg.size].p],['Dial style',STYLES[cfg.style].p],['Packaging',PACK[cfg.pack].p],['Engraving',e.p]].map(([l,v],i)=>`<div class="row" style="margin:2px 0"><span>${l}</span><span>${i===0?money(v):dPrice(v)}</span></div>`).join('');
+  const mn=6+(cfg.engr!=='none'?2:0)+(cfg.pack==='gift'?1:0);
+  $('#eta').textContent=`Estimated demonstration delivery: ${fmt(addWorking(mn))} to ${fmt(addWorking(mn+3))} (simulated, made-to-order).`;
+  $('#stLoad').disabled=!S.saved;
+}
+$('#studioControls').addEventListener('change',e=>{const i=e.target;if(i.name){cfg[i.name]=i.name==='size'?+i.value:i.value;updateStudio(true);}});
+function startFrom(id){baseId=id||null;$('#startFrom').value=id||'';cfg=id?cfgOf(prod(id)):Object.assign({},DEFAULT);updateStudio(true);}
+$('#startFrom').addEventListener('change',e=>{startFrom(e.target.value);toast(e.target.value?'Loaded the model as a starting point.':'Blank canvas ready.');});
+$('#stReset').addEventListener('click',()=>{startFrom(null);toast('Customisation reset.');});
+$('#stSave').addEventListener('click',()=>{S.saved={cfg:Object.assign({},cfg),baseId};save();updateStudio();toast('Configuration saved in this browser.');});
+$('#stLoad').addEventListener('click',()=>{if(!S.saved)return;baseId=S.saved.baseId;$('#startFrom').value=baseId||'';cfg=Object.assign({},S.saved.cfg);updateStudio(true);toast('Saved configuration loaded.');});
+function studioAdd(){addToBag({name:studioName(),cfg:Object.assign({},cfg),mv:studioMv(),price:totalOf(cfg,studioBase()),model:false});}
+$('#stAdd').addEventListener('click',studioAdd);$('#pbarAdd').addEventListener('click',studioAdd);
+$('#sigCustom').addEventListener('click',()=>{startFrom('signature');goto('studio');});
+$('#sigAdd').addEventListener('click',()=>{const p=prod('signature');addToBag({name:'AURÉVA Signature',cfg:cfgOf(p),mv:p.mv,price:p.price,model:true});});
+
+/* ---------- BAG ---------- */
+const cfgText=c=>[DIALS[c.dial].n+' dial',CASES[c.case].n+' case',STRAPS[c.strap].n,c.size+' mm',STYLES[c.style].n,PACK[c.pack].n].concat(c.engr!=='none'?['Engraving: '+ENGR.find(e=>e.k===c.engr).t]:[]).join(' · ');
+function addToBag(it){
+  const key=JSON.stringify([it.name,it.cfg,it.price]);const ex=S.bag.find(b=>b.key===key);
+  if(!S.bag.length)S.m.carts++;
+  if(ex)ex.qty=Math.min(9,ex.qty+1);else S.bag.push({key,name:it.name,cfg:it.cfg,mv:it.mv,price:it.price,qty:1});
+  S.m.adds++;S.m.items++;if(!it.model)S.m.custom++;
+  save();renderBag(true);renderKpi();toast(`${it.name} added to your bag.`,{label:'View bag',fn:openBag});
+}
+function totals(){
+  const sub=S.bag.reduce((a,b)=>a+b.price*b.qty,0);
+  const disc=S.promo?Math.round(sub*.1):0,ship=sub===0?0:(sub>=10000?0:150);
+  return {sub,disc,ship,total:sub-disc+ship};
+}
+function renderBag(pulse){
+  const n=S.bag.reduce((a,b)=>a+b.qty,0);
+  $('#bagCount').textContent=n;$('#bagBtn').setAttribute('aria-label',`Open shopping bag, ${n} item${n===1?'':'s'}`);
+  if(pulse){const bd=$('#bagCount');bd.classList.remove('pulse');void bd.offsetWidth;bd.classList.add('pulse');}
+  if(!S.bag.length){
+    $('#bagList').innerHTML='<div class="empty" style="border:1px dashed var(--line);padding:36px 16px;margin-top:10px"><h3>Your bag is empty</h3><p class="muted">Add a concept watch or design your own.</p><button class="btn btn-gold" id="bagShop">Explore collection</button></div>';
+    $('#bagFoot').innerHTML='';return;
+  }
+  const t=totals();
+  $('#bagList').innerHTML=S.bag.map((b,i)=>`<div class="bag-item"><div class="th">${thumbSVG(b.cfg,b.mv)}</div><div><h3>${esc(b.name)}</h3><p class="cfg">${esc(cfgText(b.cfg))}</p><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><div class="qty" role="group" aria-label="Quantity for ${esc(b.name)}"><button data-bag="dec" data-i="${i}" aria-label="Decrease quantity">−</button><span aria-live="polite">${b.qty}</span><button data-bag="inc" data-i="${i}" aria-label="Increase quantity">+</button></div><strong>${money(b.price*b.qty)}</strong></div><button class="link" data-bag="rm" data-i="${i}" style="padding:4px 0">Remove</button></div></div>`).join('');
+  $('#bagFoot').innerHTML=`<form class="promo" id="promoForm"><label class="sr" for="promoInput">Promotional code</label><input id="promoInput" placeholder="Promo code (try AUREVA10)" autocomplete="off" value="${S.promo?'AUREVA10':''}"><button class="btn btn-sm" type="submit">${S.promo?'Remove':'Apply'}</button></form><p class="small muted" id="promoMsg" role="status" aria-live="polite">${S.promo?'AUREVA10 applied: simulated 10% discount.':'Demonstration code only.'}</p>
+  <div style="margin-top:14px"><div class="row"><span>Subtotal</span><span>${money(t.sub)}</span></div>${t.disc?`<div class="row"><span>Discount (AUREVA10, 10%)</span><span>−${money(t.disc)}</span></div>`:''}<div class="row"><span>Simulated delivery</span><span>${t.ship?money(t.ship):'Free'}</span></div><p class="small muted" style="margin:0">Proposed: delivery free for orders from ৳10,000.</p><div class="row total"><span>Total payable</span><span>${money(t.total)}</span></div></div>
+  <div class="btn-row"><button class="btn btn-gold" id="goCheckout" style="flex:1">Simulated checkout</button></div><p class="small muted" style="margin-top:10px">Demonstration only. No payment will be taken.</p>`;
+}
+function openBag(){renderBag();open($('#bagDlg'));}
+$('#bagBtn').addEventListener('click',openBag);
+$('#bagDlg').addEventListener('click',e=>{
+  const b=e.target.closest('[data-bag]');
+  if(b){const i=+b.dataset.i,it=S.bag[i];if(!it)return;
+    if(b.dataset.bag==='inc')it.qty=Math.min(9,it.qty+1);else if(b.dataset.bag==='dec')it.qty=Math.max(1,it.qty-1);else{S.bag.splice(i,1);toast('Item removed from bag.');}
+    save();renderBag();renderKpi();return;}
+  if(e.target.id==='bagShop'){$('#bagDlg').close();goto('collections');}
+  if(e.target.id==='goCheckout')openCheckout();
+});
+$('#bagDlg').addEventListener('submit',e=>{
+  if(e.target.id!=='promoForm')return;e.preventDefault();
+  const v=$('#promoInput').value.trim().toUpperCase();
+  if(S.promo){S.promo=false;save();renderBag();toast('Promo code removed.');return;}
+  if(v==='AUREVA10'){S.promo=true;save();renderBag();toast('AUREVA10 applied: simulated 10% discount.');}
+  else{$('#promoMsg').textContent=v?'That code is not valid. Try AUREVA10.':'Enter a code first.';}
+});
+
+/* ---------- CHECKOUT ---------- */
+let payM='cod';
+const PAYS={cod:['Cash on delivery (simulation)','Pay when the order arrives. Nothing is charged in this demonstration.'],wallet:['Mobile wallet demonstration (simulation)','A mock wallet step. No wallet number, PIN or OTP is requested.'],card:['Card payment demonstration (simulation)','A mock card step. No card number, name or CVV is requested.']};
+function openCheckout(){
+  if(!S.bag.length){toast('Your bag is empty.');return;}
+  S.m.checkouts++;save();renderKpi();$('#bagDlg').close();renderCheckout();open($('#checkoutDlg'));
+}
+function renderCheckout(){
+  const t=totals();$('#coTitle').textContent='Simulated checkout';
+  $('#coBody').innerHTML=`<div class="callout" style="margin-top:0"><strong>This is a simulation.</strong> No personal details are collected and no payment is taken.</div>
+  <h3 style="font-size:1.4rem">Delivery details</h3><div class="demo-cust"><strong>Demo Customer</strong> (fictional)<br>Sample Address, Dhaka (placeholder, not a real address)<br>Contact: not collected</div>
+  <h3 style="font-size:1.4rem">Payment method</h3><div class="pay" role="radiogroup" aria-label="Simulated payment method">${Object.entries(PAYS).map(([k,[l,d]])=>`<label><input type="radio" name="pay" value="${k}" ${payM===k?'checked':''}><span><strong>${l}</strong><br><span class="small muted">${d}</span></span></label>`).join('')}</div>
+  <h3 style="font-size:1.4rem">Order summary</h3>${S.bag.map(b=>`<div class="row"><span>${esc(b.name)} × ${b.qty}</span><span>${money(b.price*b.qty)}</span></div>`).join('')}
+  <div class="row"><span>Subtotal</span><span>${money(t.sub)}</span></div>${t.disc?`<div class="row"><span>Discount (AUREVA10)</span><span>−${money(t.disc)}</span></div>`:''}<div class="row"><span>Simulated delivery</span><span>${t.ship?money(t.ship):'Free'}</span></div><div class="row total"><span>Total payable</span><span>${money(t.total)}</span></div>
+  <div class="btn-row"><button class="btn btn-gold" id="placeOrder">Place simulated order</button><button class="btn" data-close2>Back to bag</button></div>`;
+}
+$('#coBody').addEventListener('change',e=>{if(e.target.name==='pay')payM=e.target.value;});
+$('#coBody').addEventListener('click',e=>{
+  if(e.target.hasAttribute('data-close2')){$('#checkoutDlg').close();openBag();}
+  if(e.target.id==='placeOrder')placeOrder();
+  if(e.target.id==='trackNew'){$('#checkoutDlg').close();trackById(e.target.dataset.id);goto('tracking');}
+  if(e.target.id==='keepShop'){$('#checkoutDlg').close();goto('collections');}
+});
+function placeOrder(){
+  const t=totals(),id='AUR-2026-'+String(++S.seq).padStart(3,'0');
+  const o={id,lines:S.bag.map(b=>({name:b.name,qty:b.qty})),total:t.total,method:PAYS[payM][0],c:1,mn:6+Math.min(3,S.bag.length)};
+  S.orders.unshift(o);S.m.orders++;S.m.rev+=t.total;S.bag=[];S.promo=false;save();
+  renderBag();renderKpi();renderTrackChips();
+  $('#coTitle').textContent='Order confirmed (simulation)';
+  $('#coBody').innerHTML=`<div class="conf"><p class="eyebrow">Thank you, Demo Customer</p><h3 style="font-size:2rem">Your simulated order is confirmed.</h3><div class="ref" aria-label="Order reference ${id}">${id}</div><p class="muted">${esc(o.method)} · ${money(o.total)}</p><p>Estimated demonstration delivery: ${fmt(addWorking(o.mn))} to ${fmt(addWorking(o.mn+3))}.</p><div class="callout" style="text-align:left"><strong>No real order exists.</strong> This reference is stored only in your browser so you can try the tracking demo.</div><div class="btn-row" style="justify-content:center"><button class="btn btn-gold" id="trackNew" data-id="${id}">Track this order</button><button class="btn" id="keepShop">Keep browsing</button></div></div>`;
+}
+
+/* ---------- TRACKING ---------- */
+const STEPS=[['Order confirmed','Your simulated order has been recorded.'],['Customization in progress','Dial, case and strap are matched to your configuration.'],['Quality inspection','Final checks of alignment, hands, strap fit and finish (proposed process).'],['Dispatched','Handed to a delivery partner (simulated).'],['Delivered','Delivered to the sample address (simulated).']];
+const SAMPLES={'AUR-2026-001':{id:'AUR-2026-001',lines:[{name:'AURÉVA Signature',qty:1}],total:4640,method:'Cash on delivery (simulation)',c:5,note:'Sample order: delivered.'},'AUR-2026-002':{id:'AUR-2026-002',lines:[{name:'AURÉVA Emerald · Custom',qty:1}],total:6560,method:'Mobile wallet demonstration (simulation)',c:2,note:'Sample order: personalised build now in quality inspection.'},'AUR-2026-003':{id:'AUR-2026-003',lines:[{name:'AURÉVA Monarch',qty:1}],total:7640,method:'Card payment demonstration (simulation)',c:3,late:true,note:'Sample order: delayed after dispatch.'}};
+function renderTrackChips(){
+  $('#trackChips').innerHTML=Object.keys(SAMPLES).map(k=>`<button class="chip" data-id="${k}" style="color:var(--ivory);border-color:var(--line)">${k}</button>`).join('')+S.orders.map(o=>`<button class="chip" data-id="${o.id}" style="color:var(--ivory);border-color:var(--gold)">${o.id} (yours)</button>`).join('');
+}
+function trackById(id){
+  id=String(id||'').trim().toUpperCase();$('#trackInput').value=id;
+  const o=SAMPLES[id]||S.orders.find(x=>x.id===id),out=$('#trackOut');
+  if(!id){out.innerHTML='<div class="trk"><p>Please enter an order ID such as AUR-2026-001.</p></div>';return;}
+  if(!o){out.innerHTML=`<div class="trk"><h3>No demonstration order found</h3><p class="muted">“${esc(id)}” is not a sample or demo order. Try AUR-2026-001, 002 or 003, or place a simulated order first.</p></div>`;return;}
+  const mine=!SAMPLES[id],c=o.c;
+  const status=c>=5?'Delivered':o.late?'Dispatched, delayed':STEPS[c][0];
+  out.innerHTML=`<div class="trk"><div class="trk-head"><div><p class="eyebrow" style="margin-bottom:6px">${mine?'Your simulated order':'Sample order'}</p><h3>${o.id}</h3><p class="muted small" style="margin:4px 0 0">${o.lines.map(l=>esc(l.name)+' × '+l.qty).join(', ')} · ${money(o.total)} · ${esc(o.method)}</p></div><div><span class="tag ${o.late?'prop':'sim'}">${status}</span></div></div>
+  <ol class="steps">${STEPS.map((s,i)=>{const done=i<c,cur=i===c&&c<5,late=o.late&&cur;return `<li class="${done?'done':''} ${cur?'cur':''} ${late?'late':''}"><span class="dot" aria-hidden="true">${done?'✓':i+1}</span><h4>${s[0]}${done?'<span class="sr"> (complete)</span>':cur?'<span class="sr"> (current)</span>':''}</h4><p>${late?'Delayed: see the explanation below.':s[1]}</p></li>`;}).join('')}</ol>
+  ${o.late?`<div class="delay"><h4>Delay notice (simulated scenario)</h4><p><strong>What happened:</strong> a courier hub backlog during a simulated peak period has held your parcel for an extra two working days. Your watch itself passed inspection and is safe.</p><p><strong>Proposed resolution:</strong> a revised delivery window shown here, a proactive notice before you need to ask, a refund of the ৳150 delivery charge, and priority re-attempt on the next route. A named care contact would be available if the new window is missed.</p><p style="margin:0"><strong>Revised estimate:</strong> ${fmt(addWorking(2))} (simulated).</p></div>`:''}
+  <p class="small muted" style="margin:18px 0 0">${o.note||'Simulated tracking for your demo order.'}</p>
+  ${mine&&c<5?`<div class="btn-row"><button class="btn btn-sm" data-adv="${o.id}">Advance simulated stage</button></div>`:''}</div>`;
+}
+$('#trackForm').addEventListener('submit',e=>{e.preventDefault();trackById($('#trackInput').value);});
+$('#trackChips').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)trackById(b.dataset.id);});
+$('#trackOut').addEventListener('click',e=>{const b=e.target.closest('[data-adv]');if(!b)return;const o=S.orders.find(x=>x.id===b.dataset.adv);if(o&&o.c<5){o.c++;save();trackById(o.id);toast(o.c>=5?'Order marked delivered (simulated).':'Order advanced to: '+STEPS[o.c][0]);}});
+
+/* ---------- CARE ---------- */
+const FAQS=[['Is AURÉVA a real store?','No. AURÉVA is a fictional business built for an academic E-Business assignment. Nothing here is manufactured, sold or shipped.'],['Can I actually buy a watch?','No. The bag and checkout are simulations. No money moves and no personal data is requested.'],['How is the Studio price calculated?','Each model has a base price. Dial, case finish, strap, size, dial style, packaging and engraving each add or subtract a stated amount, shown in the price breakdown.'],['What does the code AUREVA10 do?','It applies a simulated 10% discount to your subtotal in the shopping bag. It has no real value.'],['Which payment options are shown?','Cash on delivery, a mobile wallet demonstration and a card demonstration. All three are labelled simulations and request no details.'],['What data does this site keep?','Only your bag, wishlist, saved configuration, demo order references and local demo counters, in your browser. Use “Clear demonstration data” in the footer to remove them.'],['How does order tracking work?','Use a sample ID (AUR-2026-001 to 003) or the reference from a simulated order. Stages are simulated, and you can advance your own demo orders.'],['Are warranty and delivery terms real?','They are proposed policies for a hypothetical launch. They are not commitments today.']];
+$('#faq').innerHTML=FAQS.map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+buildTabs($('#policyTabs'),[
+ {label:'Warranty',html:`<span class="tag prop">Proposed</span><h3 style="margin-top:12px">12-month warranty</h3><p class="muted">AURÉVA would cover manufacturing defects in the movement, case and dial for twelve months from delivery, by repair, replacement or refund at AURÉVA's choice.</p><ul><li>Not covered: impact damage, water exposure beyond the stated rating, unauthorised repairs, normal strap wear.</li><li>Claim process: describe the issue and share photos of the watch only; no personal data in photos.</li></ul>`},
+ {label:'Returns & exchanges',html:`<span class="tag prop">Proposed</span><h3 style="margin-top:12px">Returns and exchanges</h3><ul><li>Standard, unpersonalised watches: 7 days to request a return in unworn condition.</li><li>Made-to-order or engraved watches: returnable only if faulty or not as ordered.</li><li>Strap or size exchanges handled case by case at a stated cost.</li></ul>`},
+ {label:'Delivery',html:`<span class="tag prop">Proposed</span><h3 style="margin-top:12px">Delivery across Bangladesh</h3><ul><li>Made-to-order build time, then courier delivery nationwide.</li><li>Simulated delivery charge ৳150; free from ৳10,000.</li><li>Tracking at each of five stages, with proactive notice of delays.</li></ul>`},
+ {label:'Watch care',html:`<h3>Watch care guide</h3><div class="cols2"><ul><li>Wipe the case and crystal with a soft dry cloth.</li><li>Keep leather straps dry; rinse silicone and metal with fresh water.</li><li>Avoid perfume and sanitiser on leather.</li></ul><ul><li>Unscrew nothing yourself; leave the crown pushed in.</li><li>Store away from heat, magnets and direct sun.</li><li>Have an automatic movement checked every few years.</li></ul></div>`}
+],'Policies and care');
+const ANS={where:'Open Order Tracking and enter a sample ID such as AUR-2026-001, or the reference from your simulated order.',custom:'In the Studio you choose dial, case, strap, size, dial style, packaging and a preset engraving. The preview and price update at once.',warranty:'A 12-month warranty on manufacturing defects is proposed for a real launch. It is not operational in this demonstration.',ret:'Returns are proposed as 7 days for standard watches. Personalised watches would be returnable only if faulty or incorrect.',care:'Wipe with a soft dry cloth, keep straps dry and avoid heat and magnets. The Watch care tab has the full guide.',real:'No. AURÉVA is a fictional academic project. There are no real products, payments or customer data.'};
+const QS=[['where','Where is my order?'],['custom','How does customisation work?'],['warranty','What is the warranty?'],['ret','Can I return a watch?'],['care','How do I care for my watch?'],['real','Is this a real store?']];
+function chatReset(){ $('#chatLog').innerHTML='<div class="msg a">Hello. I am a simulated assistant with scripted answers. Choose a question below.</div>';}
+$('#chatQs').innerHTML=QS.map(([k,l])=>`<button data-q="${k}">${l}</button>`).join('');
+$('#chatQs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-q]');if(!b)return;const log=$('#chatLog');
+  log.insertAdjacentHTML('beforeend',`<div class="msg u">${esc(b.textContent)}</div>`);
+  const reply=()=>{log.insertAdjacentHTML('beforeend',`<div class="msg a">${ANS[b.dataset.q]}</div>`);log.scrollTop=log.scrollHeight;};
+  log.scrollTop=log.scrollHeight;reduce?reply():setTimeout(reply,450);
+});
+$('#chatClear').addEventListener('click',chatReset);chatReset();
+const REC=[
+{k:'Failed payment',sit:'A simulated card or wallet attempt fails at the final step of checkout.',resp:'“Sorry about that. Your bag and configuration are saved and nothing has been charged twice. You can try again or choose another method, including cash on delivery.”',steps:['Show a plain-language error, not a code.','Keep the bag and Studio configuration intact.','Offer alternative payment routes.','If a debit occurred, reconcile with the payment partner and reverse duplicates.'],fu:'A confirmation once resolved, and a reconciliation check within one working day (proposed).'},
+{k:'Delayed delivery',sit:'A parcel misses its promised window.',resp:'“Your watch is safe, but the courier route is behind. Your new estimate is below, and we have refunded your delivery charge.”',steps:['Notify the customer before they ask.','Publish a revised estimate on the tracking page.','Refund the delivery charge (proposed).','Escalate to the courier for a priority re-attempt.'],fu:'A check-in on the revised delivery day and a post-delivery message.'},
+{k:'Incorrect product',sit:'The delivered watch does not match the configuration ordered.',resp:'“That is our error and we are sorry. We will collect the watch at no cost and remake your exact configuration first in the queue.”',steps:['Compare the order summary with the item photos.','Arrange a free pickup.','Prioritise a rebuild or offer a refund.','Add a configuration cross-check to quality inspection.'],fu:'Replacement shipped with a tracking update; feedback requested after delivery.'},
+{k:'Damaged product',sit:'The watch or packaging arrives damaged.',resp:'“We are sorry it arrived this way. Please share a photo of the item only. You can choose a replacement or a full refund.”',steps:['Request photos of the product only, never personal data.','Arrange a free pickup.','Offer replacement or refund.','Open a claim with the courier and review packaging.'],fu:'Resolution within five working days (proposed) and a packaging review logged.'},
+{k:'Website downtime',sit:'The site is unavailable during a busy period.',resp:'“We are temporarily offline. Bags are saved in your browser and no order is lost. We will post an update as soon as we are back.”',steps:['Show a maintenance page with status and a time estimate.','Pause campaigns that drive traffic.','Contact the hosting platform and verify recovery.','Publish a short incident note.'],fu:'A goodwill gesture for affected visitors and a post-incident review (proposed).'}];
+buildTabs($('#recTabs'),REC.map(r=>({label:r.k,html:`<div class="rec"><h3>${r.k}</h3><div class="quote-box" style="margin-top:10px"><strong style="font-style:normal">What the customer experiences:</strong> ${r.sit}</div><h4>Customer-focused response</h4><p>${r.resp}</p><h4>Resolution process</h4><ol>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol><h4>Expected follow-up</h4><p>${r.fu}</p></div>`})),'Service recovery scenarios');
+
+/* ---------- GUIDE ---------- */
+buildTabs($('#guideTabs'),[
+ {label:'Choose a size',html:`<h3>How to choose a watch size</h3><p class="muted">Case diameter should suit your wrist, not follow a trend. 36 mm is slim and classic, 40 mm is the all-rounder and 42 mm has more presence.</p><div class="tool"><label for="wrist"><strong>Wrist circumference: <span id="wristVal">17</span> cm</strong></label><input type="range" id="wrist" min="13" max="22" step="0.5" value="17"><p id="wristRec" role="status" aria-live="polite" style="margin:6px 0 12px"></p><button class="btn btn-sm" id="wristTry">Try this size in the Studio</button></div>`},
+ {label:'Leather vs metal',html:`<h3>Leather versus metal straps</h3><div class="cols2"><div><h4 style="font-size:1.3rem">Leather</h4><p class="muted">Softer and dressier; warms to the wrist. Needs care around water and sweat, and is replaced over time.</p></div><div><h4 style="font-size:1.3rem">Metal</h4><p class="muted">Durable and water-friendly, with a sportier or more formal look. Heavier, and links may need sizing.</p></div></div>`},
+ {label:'Quartz vs automatic',html:`<h3>Quartz versus automatic</h3><table class="mini"><thead><tr><th scope="col"></th><th scope="col">Quartz</th><th scope="col">Automatic</th></tr></thead><tbody><tr><th scope="row">Power</th><td>Battery</td><td>Mainspring wound by wrist motion</td></tr><tr><th scope="row">Upkeep</th><td>Battery change</td><td>Periodic servicing</td></tr><tr><th scope="row">Feel</th><td>Precise, light</td><td>Mechanical, sweeping second hand</td></tr></tbody></table>`},
+ {label:'Maintenance',html:`<h3>Watch maintenance</h3><ul><li>Wipe regularly with a soft cloth.</li><li>Respect water-resistance ratings and avoid hot showers.</li><li>Keep away from strong magnets and heat.</li><li>Replace quartz batteries promptly; service automatics every few years.</li></ul>`},
+ {label:'Gifting',html:`<h3>Choosing a watch as a gift</h3><ul><li>Match the style to how they dress, not how you do.</li><li>When unsure of size, 40 mm with a strap that adjusts is a safe choice.</li><li>Add a premium gift box and a preset engraving for a personal touch.</li><li>Check the proposed exchange policy so the choice is low-risk.</li></ul>`}
+],'Buying guide');
+function wristUpdate(){const v=+$('#wrist').value;$('#wristVal').textContent=v;const s=v<15.5?36:v<=18.5?40:42;$('#wristRec').textContent=`A ${s} mm case is a good starting point for a ${v} cm wrist.`;$('#wristTry').dataset.s=s;}
+$('#wrist').addEventListener('input',wristUpdate);wristUpdate();
+$('#wristTry').addEventListener('click',e=>{cfg.size=+e.target.dataset.s;updateStudio(true);goto('studio');toast(`Case size set to ${cfg.size} mm.`);});
+
+/* ---------- CAMPAIGN / UTM ---------- */
+const UTM={utm_source:'instagram',utm_medium:'organic_social',utm_campaign:'aureva_launch',utm_content:'signature_collection'};
+const baseUrl=location.href.split(/[?#]/)[0];
+const utmLink=baseUrl+'?'+new URLSearchParams(UTM).toString()+'#signature';
+$('#utmUrl').value=utmLink;
+$('#copyUtm').addEventListener('click',()=>{const i=$('#utmUrl');i.select();try{navigator.clipboard.writeText(utmLink).then(()=>toast('Campaign link copied.'),()=>{document.execCommand('copy');toast('Campaign link copied.');});}catch(e){try{document.execCommand('copy');toast('Campaign link copied.');}catch(_){toast('Select and copy the link manually.');}}});
+$('#simVisit').addEventListener('click',()=>{try{history.replaceState(null,'','?'+new URLSearchParams(UTM).toString()+'#signature');}catch(e){}applyCampaign(true);});
+function applyCampaign(scroll){
+  const p=new URLSearchParams(location.search),b=$('#campBanner');
+  if(p.get('utm_campaign')==='aureva_launch'){
+    const src=p.get('utm_source')||'direct',med=p.get('utm_medium')||'n/a',cont=p.get('utm_content')||'n/a';
+    b.innerHTML=`<strong>Welcome${src==='instagram'?' from Instagram':''}.</strong> You arrived through the <b>${esc(p.get('utm_campaign'))}</b> campaign (source: ${esc(src)}, medium: ${esc(med)}, content: ${esc(cont)}). Try the code <b>AUREVA10</b> in your bag. <em>Recognised in your browser only; nothing is sent anywhere.</em>`;
+    b.hidden=false;if(scroll)goto('signature');
+    S.m.campaign++;save();renderKpi();
+  }else b.hidden=true;
+}
+
+/* ---------- KPI ---------- */
+function renderKpi(){
+  const m=S.m,pct=(a,b)=>b?(a/b*100).toFixed(1)+'%':'n/a';
+  const rows=[['Conversion rate','Completed orders ÷ sessions',pct(m.orders,m.visits)+` (${m.orders} / ${m.visits} sessions)`],['Average order value','Revenue ÷ orders',m.orders?money(m.rev/m.orders):'n/a'],['Customer acquisition cost','Acquisition spend ÷ orders','Not measurable in a demo (target ≤ ৳350 in a real launch)'],['Cart abandonment','1 − (orders ÷ carts created)',m.carts?Math.max(0,100-m.orders/m.carts*100).toFixed(1)+'%':'n/a'],['Customisation adoption','Custom items ÷ items added',pct(m.custom,m.items)],['Repeat purchase rate','Repeat customers ÷ customers','Needs real customer history'],['Order fulfilment performance','Orders delivered on schedule','2 of 3 sample orders on schedule (sample data)'],['Campaign visits','UTM-tagged visits recognised',m.campaign+' (local count)']];
+  $('#kpiBody').innerHTML=rows.map(r=>`<tr><th scope="row" style="font-weight:600">${r[0]}</th><td>${r[1]}</td><td>${r[2]} <span class="tag sim">Simulated</span></td></tr>`).join('');
+}
+
+/* ---------- NAV & PAGE ---------- */
+const nav=$('#mainNav'),tg=$('#navToggle');
+tg.addEventListener('click',()=>{const o=nav.classList.toggle('open');tg.setAttribute('aria-expanded',o);});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');tg.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');tg.setAttribute('aria-expanded','false');tg.focus();}});
+const tt=$('#toTop');tt.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>700),{passive:true});
+if('IntersectionObserver' in window){
+  const links=$$('nav.main a'),io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=links.find(l=>l.getAttribute('href')==='#'+en.target.id);if(a)a.setAttribute('aria-current','true');}});},{rootMargin:'-45% 0px -50% 0px'});
+  ['home','collections','studio','story','tracking','care'].forEach(id=>io.observe(document.getElementById(id)));
+}
+$('#clearData').addEventListener('click',()=>{
+  if(!confirm('Clear all demonstration data (bag, wishlist, saved configuration, demo orders)?'))return;
+  try{localStorage.removeItem(KEY);}catch(e){}
+  S=fresh();S.m.visits=1;save();F.col='all';F.q='';$('#q').value='';startFrom(null);renderGrid();renderCmp();renderBag();renderTrackChips();$('#trackOut').innerHTML='';renderKpi();toast('Demonstration data cleared.');
+});
+
+/* ---------- INIT ---------- */
+S.m.visits++;save();
+buildControls();startFrom(null);renderGrid();renderCmp();renderBag();renderTrackChips();renderKpi();applyCampaign(location.hash==='#signature'||false);
+tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
